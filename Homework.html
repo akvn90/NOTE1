@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Homework Report</title>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+:root{
+  --board:#17251d;--ink:#101a17;--yellow:#fff600;
+  --maths:#bce7fa;--science:#f5caca;--esl:#fff7a8;--computing:#bde99c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;color:#111}
+body{background:#e8e8e8;padding:14px}
+.toolbar{max-width:1920px;margin:0 auto 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toolbar button{border:0;border-radius:6px;padding:10px 15px;background:#173b5d;color:white;font-size:14px;font-weight:700;cursor:pointer}
+.toolbar button:hover{filter:brightness(1.12)}
+.toolbar .save{background:#176b43}
+.toolbar .image{background:#8a5700}
+.hint{font-size:12px;color:#555;margin-left:auto}
+.report{
+  width:min(1920px,100%);aspect-ratio:16/9;min-height:620px;margin:0 auto;
+  position:relative;overflow:hidden;padding:3.35% 4.8% 3.3%;
+  background:
+    radial-gradient(ellipse at 50% 48%,#354237 0%,#1e2d24 62%,#101b15 100%);
+  border:clamp(8px,1.15vw,22px) solid #9a602b;
+  box-shadow:inset 0 0 0 5px #d7a36c,inset 0 0 0 12px #633d20,0 4px 16px #0004;
+}
+.report:before{content:"";position:absolute;inset:0;pointer-events:none;border:clamp(12px,1.5vw,28px) ridge #b77a43;box-shadow:inset 0 0 18px #0008}
+.report:after{content:"";position:absolute;inset:2.1%;pointer-events:none;border:2px solid #0c140f;box-shadow:0 0 0 3px #5a351c}
+.board-content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;min-height:0}
+.topline{display:grid;grid-template-columns:16% 1fr 14%;align-items:center;gap:1.4%;min-height:12%}
+.logos{display:flex;align-items:center;gap:8%;min-width:0}
+.logos img{display:block;object-fit:contain;background:#fff;border-radius:7px;padding:3px;max-width:48%;height:auto;max-height:78px}
+.title{font-family:Arial,Helvetica,sans-serif;text-align:center;color:#e4e8eb;font-size:clamp(25px,3.55vw,68px);font-weight:800;letter-spacing:1px;white-space:nowrap;text-shadow:2px 3px 0 #ffffff,-2px -2px 0 #ffffff,2px -2px 0 #ffffff,-2px 2px 0 #ffffff,4px 5px 2px #ffffff}
+.grade{justify-self:end;align-self:start;color:var(--yellow);font-size:clamp(18px,2vw,38px);font-weight:900;text-align:right;white-space:nowrap}
+.weekline{text-align:center;color:#fff;font-weight:900;font-size:clamp(20px,2.8vw,52px);margin:.5% 0 2.2%;line-height:1.1}
+.subjects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8%;flex:1;min-height:0}
+.subject{display:flex;flex-direction:column;gap:3.1%;min-width:0;min-height:0}
+.subject-head{height:17%;min-height:58px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:3%;padding:2% 3%;color:#18231f;font-size:clamp(18px,2.25vw,43px);font-weight:900;white-space:nowrap}
+.subject-head svg{width:27%;height:85%;max-width:100px;flex:0 0 auto}
+.subject-head [contenteditable]{outline:none}
+.maths .subject-head,.maths .panel{background:var(--maths)}
+.science .subject-head,.science .panel{background:var(--science)}
+.esl .subject-head,.esl .panel{background:var(--esl)}
+.computing .subject-head,.computing .panel{background:var(--computing)}
+.panel{border-radius:22px;padding:7% 8%;color:#080d0b;min-height:0;overflow:hidden;outline:none}
+.units-panel{height:29%;display:flex;flex-direction:column;justify-content:center;font-family:"Comic Sans MS","Trebuchet MS",Arial,sans-serif;font-size:clamp(16px,1.75vw,34px);line-height:1.25}
+.homework-panel{flex:1;font-family:"Comic Sans MS","Trebuchet MS",Arial,sans-serif;font-size:clamp(16px,1.7vw,33px);line-height:1.28}
+.panel [contenteditable],.weekline [contenteditable],.grade [contenteditable]{outline:none;min-width:1em}
+.panel [contenteditable]:focus,.weekline [contenteditable]:focus,.grade [contenteditable]:focus,.title [contenteditable]:focus{outline:1px dashed #fff9;outline-offset:3px}
+.homework-panel p,.units-panel p{margin:0 0 .28em}
+.homework-panel p+p{margin-top:.8em}
+.bold{font-weight:900}
+.decor-bulb{position:absolute;right:4.2%;top:1.2%;width:4.2%;height:7.5%;color:#ffc04a;z-index:2;pointer-events:none}
+.decor-paperclip{position:absolute;right:1.7%;bottom:1.5%;width:4.5%;height:13%;color:#ffb22c;z-index:1}
+@media(max-width:900px){
+ body{padding:6px}.report{min-height:520px;padding:4% 4.5%}
+ .topline{grid-template-columns:17% 1fr 13%}
+ .logos{gap:3%}.logos img{max-height:46px}
+ .subject-head{min-height:40px;border-radius:12px}
+ .panel{border-radius:12px;padding:6%}
+}
+@media(max-width:650px){
+ .report{aspect-ratio:auto;min-height:0;padding:35px 18px}
+ .topline{grid-template-columns:1fr auto;gap:10px}.logos{grid-column:1}.title{grid-column:1/-1;grid-row:2;white-space:normal}.grade{grid-column:2;grid-row:1}
+ .weekline{margin:14px 0 20px}
+ .subjects{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .subject-head{font-size:20px;height:58px}.subject-head svg{width:25%}
+ .units-panel{height:120px;font-size:17px}.homework-panel{min-height:170px;font-size:17px}
+ .decor-bulb,.decor-paperclip{display:none}
+}
+@media print{
+ @page{size:landscape;margin:0}
+ html,body{padding:0;background:#fff}
+ .toolbar{display:none!important}
+ .report{width:100vw;height:100vh;aspect-ratio:auto;min-height:0;margin:0;border-width:14px;box-shadow:none;break-inside:avoid}
+}
+
+/* Auto-expand the whole report and keep corresponding panels aligned */
+
+.maths .subject-head{grid-column:1;grid-row:1}.maths .units-panel{grid-column:1;grid-row:2}.maths .homework-panel{grid-column:1;grid-row:3}
+.science .subject-head{grid-column:2;grid-row:1}.science .units-panel{grid-column:2;grid-row:2}.science .homework-panel{grid-column:2;grid-row:3}
+.esl .subject-head{grid-column:3;grid-row:1}.esl .units-panel{grid-column:3;grid-row:2}.esl .homework-panel{grid-column:3;grid-row:3}
+.computing .subject-head{grid-column:4;grid-row:1}.computing .units-panel{grid-column:4;grid-row:2}.computing .homework-panel{grid-column:4;grid-row:3}
+
+.report{
+  aspect-ratio:16/9;
+  height:auto;
+  min-height:620px;
+  overflow:visible;
+}
+.board-content{
+  height:auto;
+  min-height:calc(100vh - 90px);
+}
+.topline{flex:0 0 auto;min-height:100px}
+.weekline{flex:0 0 auto}
+.subjects{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-rows:auto auto auto;
+  align-items:stretch;
+  align-content:start;
+  gap:18px 1.8%;
+  flex:none;
+  min-height:0;
+  grid-auto-rows:max-content;
+}
+.subject{display:contents}
+.subject-head,.units-panel,.homework-panel{
+  min-width:0;
+  height:auto;
+  min-height:0;
+  overflow:visible;
+  align-self:stretch;
+}
+.subject-head{
+  min-height:86px;
+  padding:12px 10px;
+  gap:2%;
+  font-size:clamp(16px,1.9vw,36px);
+  white-space:normal;
+}
+.subject-head svg{width:22%;height:70px;max-width:82px;flex:0 0 auto}
+.subject-head span{min-width:0;flex:0 1 auto;overflow-wrap:anywhere;line-height:1.05}
+.units-panel{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:22px 8%;
+  min-height:145px;
+  font-size:clamp(16px,1.75vw,34px);
+}
+.homework-panel{
+  flex:none;
+  padding:24px 8%;
+  min-height:220px;
+  font-size:clamp(16px,1.7vw,33px);
+  overflow:visible;
+}
+.panel{overflow:visible}
+.computing .subject-head{font-size:clamp(15px,1.65vw,31px)}
+@media(max-width:900px){
+  .report{aspect-ratio:auto;height:auto;min-height:620px}
+  .board-content{min-height:0}
+  .subjects{gap:14px}
+  .subject-head{min-height:58px;font-size:clamp(15px,2vw,22px)}
+  .subject-head svg{height:48px;width:22%}
+  .units-panel{min-height:120px}
+  .homework-panel{min-height:170px}
+}
+@media(max-width:650px){
+  .subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+  .subject{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .subject-head,.units-panel,.homework-panel{grid-column:auto;grid-row:auto}
+  .subject-head{font-size:20px}
+  .computing .subject-head{font-size:18px}
+}
+@media print{
+  .report{aspect-ratio:auto;height:auto;min-height:100vh;overflow:visible}
+  .board-content{min-height:0}
+  .subjects{break-inside:avoid}
+}
+
+
+/* Final sizing override: let the board itself grow with the content grid */
+.report{
+  aspect-ratio:auto!important;
+  height:auto!important;
+  min-height:620px!important;
+  overflow:visible!important;
+  display:block!important;
+  background-color:#17251d!important;
+}
+.report:before,.report:after{
+  position:absolute!important;
+  inset:0!important;
+  height:auto!important;
+  pointer-events:none!important;
+}
+.board-content{
+  height:auto!important;
+  min-height:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+.topline,.weekline{flex:0 0 auto!important}
+.subjects{
+  flex:none!important;
+  height:auto!important;
+  min-height:0!important;
+  grid-template-rows:repeat(3,max-content)!important;
+  grid-auto-rows:max-content!important;
+  align-content:start!important;
+}
+.subject{display:contents!important}
+.subject-head,.units-panel,.homework-panel{
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+.units-panel{min-height:145px!important}
+.homework-panel{min-height:220px!important}
+.decor-bulb{
+  top:-1.8%!important;
+  right:4.2%!important;
+  width:3.8%!important;
+  height:6.5%!important;
+  z-index:5!important;
+}
+@media(max-width:900px){
+  .report{aspect-ratio:auto!important;height:auto!important}
+}
+@media(max-width:650px){
+  .subjects{grid-template-rows:none!important}
+  .subject{display:flex!important}
+}
+@media print{
+  .report{height:auto!important;min-height:100vh!important;aspect-ratio:auto!important}
+}
+
+
+/* Header refinements */
+.logos img{
+  max-height:90px!important; /* 15% larger than the original 78px cap */
+  max-width:55.2%!important;
+}
+.title{
+  color:#acb4bf!important;
+  -webkit-text-stroke:0!important;
+  font-size:70px!important;
+  margin-top:-25px!important;
+  letter-spacing: 2px !important; 
+  text-shadow:
+    -3px -3px 0 #fff,
+     0 -3px 0 #fff,
+     3px -3px 0 #fff,
+    -3px  0   0 #fff,
+     3px  0   0 #fff,
+    -3px  3px 0 #fff,
+     0    3px 0 #fff,
+     3px  3px 0 #fff,
+     3px 4px 0 #66717a,
+     5px 6px 2px #000!important;
+}
+.decor-bulb{
+  top:10%!important;
+  right:4.2%!important;
+  width:3.5%!important;
+  height:6%!important;
+}
+@media(max-width:900px){
+  .logos img{max-height:53px!important;max-width:55.2%!important}
+}
+
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="save" onclick="saveContent()">Lưu nội dung</button>
+  <button onclick="window.print()">In</button>
+  <button class="image" onclick="saveImage()">Lưu thành ảnh</button>
+  <button onclick="copyImage()">Copy ảnh vào Clipboard</button>
+  <button onclick="resetContent()">Khôi phục mẫu</button>
+  <span class="hint">Bấm trực tiếp vào chữ trong từng ô để chỉnh sửa</span>
+</div>
+
+<main class="report" id="report">
+  <div class="board-content">
+    <header class="topline">
+      <div class="logos">
+        <img src="assets/school-logo.png" alt="School logo">
+        <img src="assets/cambridge-logo.png" alt="Cambridge International Education">
+      </div>
+      <div class="title" contenteditable="true">Weekly Homework Report</div>
+      <div class="grade">Grade <span contenteditable="true" id="grade">5</span></div>
+    </header>
+    <div class="weekline">WEEK <span contenteditable="true" id="week">14</span> &nbsp;(<span contenteditable="true" id="period">7-12 - 11.12</span>)</div>
+    <svg class="decor-bulb" viewBox="0 0 100 140" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <path d="M50 20c-18 0-31 14-31 31 0 13 7 22 16 31 5 5 6 10 6 17h18c0-7 1-12 6-17 9-9 16-18 16-31 0-17-13-31-31-31Z"/>
+      <path d="M40 101h20m-18 7h16m-13 7h10M50 34v8m-13 7 7 5m18-5-7 5m-5 0-8 18h10l-5 13"/>
+      <path d="M50 2V0M15 17 8 10m77 7 7-7M2 54h10m76 0h10"/>
+    </svg>
+    <section class="subjects">
+      <article class="subject maths">
+        <div class="subject-head">
+          <svg viewBox="0 0 100 90" fill="none" stroke="#101a17" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true">
+            <rect x="20" y="8" width="45" height="68" rx="3"/><rect x="27" y="15" width="30" height="12" rx="1"/>
+            <g fill="none"><rect x="27" y="34" width="8" height="8" rx="1"/><rect x="40" y="34" width="8" height="8" rx="1"/><rect x="53" y="34" width="5" height="8" rx="1"/><rect x="27" y="47" width="8" height="8" rx="1"/><rect x="40" y="47" width="8" height="8" rx="1"/><rect x="53" y="47" width="5" height="8" rx="1"/><rect x="27" y="60" width="8" height="8" rx="1"/><rect x="40" y="60" width="18" height="8" rx="1"/></g>
+            <path d="M69 78 85 24 91 78M73 64h14M75 54h11M78 42h5M66 78h29M76 24l9-12 7 3-8 12"/>
+          </svg>
+          <span contenteditable="true">MATHS</span>
+        </div>
+        <div class="panel units-panel" contenteditable="true">
+          <p>Unit 8</p><p>Lesson 8.1</p><p>Lesson 8.2</p>
+        </div>
+        <div class="panel homework-panel" contenteditable="true">
+          <p>Workbook</p><p><span class="bold">Lesson 8.1</span> Ex. 1-9</p>
+          <p><span class="bold">Lesson 8.2</span></p><p>Ex.3,4,5,7,8</p>
+        </div>
+      </article>
+
+      <article class="subject science">
+        <div class="subject-head">
+          <svg viewBox="0 0 100 90" fill="none" stroke="#101a17" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 9h25M29 9v31L10 76q-3 6 5 6h43q8 0 5-7L43 40V9"/>
+            <path d="M18 67h40M22 56h30" />
+            <circle cx="31" cy="64" r="4"/><circle cx="44" cy="72" r="3"/><circle cx="26" cy="75" r="2"/>
+            <circle cx="72" cy="48" r="22"/><circle cx="72" cy="48" r="16"/><path d="m88 64 10 12"/>
+          </svg>
+          <span contenteditable="true">SCIENCE</span>
+        </div>
+        <div class="panel units-panel" contenteditable="true">
+          <p>Unit 3</p><p>Lesson 3.1</p><p>Lesson 3.2</p>
+        </div>
+        <div class="panel homework-panel" contenteditable="true">
+          <p>Workbook</p><p><span class="bold">Lesson 3.1</span> p.37-38</p>
+          <p><span class="bold">Lesson 3.2</span> Ex.1-3</p><p>p.40-41</p>
+        </div>
+      </article>
+
+      <article class="subject esl">
+        <div class="subject-head">
+          <svg viewBox="0 0 100 90" fill="none" stroke="#101a17" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 34c0-13 11-22 24-22s24 9 24 22-11 22-24 22c-5 0-9-1-13-4L8 60l4-13c-1-4 0-8 0-13Z"/>
+            <path d="M44 24c0-13 11-22 24-22s24 9 24 22-11 22-24 22c-4 0-8-1-11-3"/>
+            <path d="M53 58c0-11 9-19 20-19s20 8 20 19-9 19-20 19c-4 0-8-1-11-3l-9 7 3-11c-2-3-3-6-3-12Z"/>
+            <g fill="#101a17" stroke="none" font-size="19" font-family="Arial"><text x="27" y="40">A</text><text x="62" y="29">B</text><text x="68" y="65">C</text></g>
+          </svg>
+          <span contenteditable="true">ESL</span>
+        </div>
+        <div class="panel units-panel" contenteditable="true">
+          <p>Unit 3</p><p>Lesson 3.3 (2)</p><p>Lesson 3.4</p><p>Lesson 4.1 &amp; 4.2</p>
+        </div>
+        <div class="panel homework-panel" contenteditable="true">
+          <p>Workbook</p><p><span class="bold">Lesson 3.3</span> p. 37</p>
+          <p><span class="bold">Lesson 3.4</span> p.38</p><p><span class="bold">Lesson 4.1</span> p.44-45</p>
+          <p><span class="bold">Lesson 4.2</span> p.46-47</p>
+        </div>
+      </article>
+
+      <article class="subject computing">
+        <div class="subject-head">
+          <svg viewBox="0 0 100 90" fill="none" stroke="#101a17" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="10" width="82" height="55" rx="4"/><path d="M5 54h82M40 66v9m12-9v9m-25 0h38"/>
+            <circle cx="44" cy="32" r="13"/><path d="m44 16 2 5m-4 22-2-5m16-8-5 2m-22-4 5 2m0-15 3 4m15 20-3-4m-15-4 4-3m17-14-4 3"/>
+            <path d="M44 24v16m-7-8h14"/>
+          </svg>
+          <span contenteditable="true">COMPUTING</span>
+        </div>
+        <div class="panel units-panel" contenteditable="true">
+          <p>Module 1 - 1.5</p><p>Skill 16&amp;17</p>
+        </div>
+        <div class="panel homework-panel" contenteditable="true">
+          <p>Programming task</p><p>3 p.75</p>
+        </div>
+      </article>
+    </section>
+  </div>
+  <svg class="decor-paperclip" viewBox="0 0 80 150" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true">
+    <path d="M42 12c14-8 28 3 23 18L32 126c-5 18-29 15-26-5L30 30c2-9 15-8 13 2L23 111"/>
+  </svg>
+</main>
+<script>
+const report=document.getElementById('report');
+const KEY='ntlWeeklyHomeworkReport_v1';
+function saveContent(){
+  localStorage.setItem(KEY,report.innerHTML);
+  alert('Đã lưu nội dung trên trình duyệt này.');
+}
+function resetContent(){
+  if(confirm('Khôi phục nội dung mẫu ban đầu?')) location.reload();
+}
+async function makeCanvas(){
+  if(typeof html2canvas==='undefined') throw new Error('Không tải được html2canvas');
+  return await html2canvas(report,{scale:2,backgroundColor:'#17251d',useCORS:true,logging:false,scrollX:0,scrollY:0,windowWidth:Math.max(document.documentElement.clientWidth,report.scrollWidth),windowHeight:Math.max(document.documentElement.clientHeight,report.scrollHeight,Math.ceil(report.getBoundingClientRect().height)),
+    onclone:(doc)=>{doc.querySelector('.toolbar')?.remove();doc.querySelectorAll('[contenteditable]').forEach(el=>{el.style.outline='none'})}});
+}
+async function saveImage(){
+  try{
+    const canvas=await makeCanvas();
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    if(!blob) throw new Error('Không tạo được ảnh');
+    const url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='Weekly-Homework-Report.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }catch(e){alert('Không lưu được ảnh: '+e.message)}
+}
+async function copyImage(){
+  try{
+    if(!window.isSecureContext||!navigator.clipboard||!window.ClipboardItem) throw new Error('Cần mở trang bằng HTTPS để copy ảnh');
+    const canvas=await makeCanvas(),blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+    alert('Đã copy ảnh vào Clipboard.');
+  }catch(e){alert('Không copy được ảnh: '+e.message)}
+}
+window.addEventListener('DOMContentLoaded',()=>{
+  const saved=localStorage.getItem(KEY);
+  if(saved){try{report.innerHTML=saved}catch(e){}}
+});
+</script>
+</body>
+</html>
