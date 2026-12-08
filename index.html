@@ -24,8 +24,8 @@ button.generate-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #043b75}
 .school{width:105px;height:105px}.cambridge{width:165px}.school-title-image{display:block;width:60%;max-width:60%;height:auto;object-fit:contain;justify-self:center}.ismart{width:112px;justify-self:end}
 .schoolname{color:var(--blue);font-size:30px;line-height:1.12;font-weight:800;letter-spacing:.2px}
 .schoolsub{color:#d71920;font-size:17px;font-weight:800;letter-spacing:2px;margin-top:5px}
-.subjectbar{margin:34px 0 36px;background:var(--blue);color:white;display:flex;justify-content:space-between;align-items:center;padding:10px 20px;font-size:19px;gap:20px}
-.subjectbar .subject{font-weight:800;font-size:23px}
+.subjectbar{font-family:Arial,Helvetica,sans-serif!important;margin:34px 0 36px;background:var(--blue);color:white;display:flex;justify-content:space-between;align-items:center;padding:10px 20px;font-size:19px;gap:20px}
+.subjectbar .subject{font-family:Arial,sans-serif!important;font-weight:700;font-size:23px}
 .subjectbar input{background:transparent;border:0;color:white;font:inherit;font-weight:800;width:150px;outline:none}
 .subjectbar input::placeholder{color:#dceaff}
 .date{font-style:italic;font-weight:600;text-align:right;display:flex;justify-content:flex-end;align-items:center;gap:5px;flex:1;min-width:max-content;white-space:nowrap;font-size:16px}
@@ -108,7 +108,21 @@ button.generate-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #043b75}
 /* Align label and subject text by typographic baseline; html2canvas-safe */
 .subjectbar>div:first-child{display:flex;align-items:baseline;gap:7px;line-height:normal}
 .subjectbar>div:first-child:first-line{line-height:normal}
-.subjectbar .subject{display:inline-block;line-height:1;font-size:23px;font-weight:800;vertical-align:baseline;position:static;transform:none;margin:0;padding:0}
+.subjectbar .subject{display:inline-block;font-family:Arial,sans-serif!important;font-style:normal;font-variant:normal;font-stretch:normal;font-synthesis:none;line-height:1.15;font-size:23px;font-weight:700;vertical-align:baseline;position:static;transform:none;margin:0;padding:0;letter-spacing:0;text-rendering:auto;-webkit-font-smoothing:antialiased}
+
+
+/* Larger, more readable raw-data entry area */
+.input-panel-head h2{font-size:22px}
+.input-panel-head p{font-size:14px;line-height:1.45}
+.input-grid label{font-size:16px;line-height:1.35;gap:7px}
+.input-grid label span{font-size:14px;line-height:1.4}
+.input-grid input,.input-grid textarea{font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;padding:11px 12px}
+.input-grid textarea{min-height:92px}
+.date-inputs input{font-size:16px!important}
+.raw-lesson h3{font-size:17px}
+.input-foot{font-size:13px;line-height:1.45}
+.add-homework-btn{font-size:15px;padding:10px 14px}
+.homework-input-item .homework-remove{font-size:20px}
 
 </style>
 </head>
@@ -125,7 +139,7 @@ button.generate-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #043b75}
   <div class="input-panel-head"><div><h2>NHẬP DỮ LIỆU THÔ</h2><p>Điền thông tin một lần, sau đó bấm “Tạo note”. Nội dung note vẫn có thể chỉnh sửa trực tiếp.</p></div><button class="generate-btn" onclick="generateNote()">TẠO NOTE</button></div>
   <div class="input-grid common-grid">
     <label>Môn học<input id="rawSubject" placeholder="Ví dụ: ENGLISH"></label>
-    <label>Thứ<input id="rawDay" placeholder="Ví dụ: Thứ Hai"></label>
+    <label>Thứ<input id="rawDay" placeholder="Ví dụ: Hai"></label>
     <label>Ngày / Tháng / Năm<div class="date-inputs"><input id="rawDateDay" type="number" min="1" max="31" placeholder="Ngày" aria-label="Ngày"><input id="rawDateMonth" type="number" min="1" max="12" placeholder="Tháng" aria-label="Tháng"><input id="rawDateYear" type="number" min="1900" max="2200" placeholder="Năm" aria-label="Năm"></div></label>
   </div>
   <div id="rawLessons" class="raw-lessons"></div>
@@ -140,7 +154,7 @@ button.generate-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #043b75}
 <img class="ismart" src="assets/ismart-logo.png" alt="iSmart">
 </header>
 <div class="subjectbar">
-<div>MÔN HỌC: <span class="subject editable" contenteditable="true">MATHS</span></div>
+<div><span class="subject editable" contenteditable="true">MÔN HỌC: MATHS</span></div>
 <div class="date"><span class="day editable" contenteditable="true">Thứ Ba</span><span class="date-value editable" contenteditable="true">, ngày 01 tháng 12 năm 2026</span></div>
 </div>
 <section class="units" id="units">
@@ -209,7 +223,7 @@ function generateNote(){
  const dateParts=[];if(dd)dateParts.push('ngày '+dd.padStart(2,'0'));if(mm)dateParts.push('tháng '+mm.padStart(2,'0'));if(yyyy)dateParts.push('năm '+yyyy);const dateText=dateParts.length?', '+dateParts.join(' '):'';
  const cards=[...rawLessons.querySelectorAll('.raw-lesson')];
  while(units.children.length<cards.length)units.appendChild(makeBlankUnit());while(units.children.length>cards.length)units.lastElementChild.remove();
- setText(document.querySelector('.subjectbar .subject'),subject.toUpperCase());setText(document.querySelector('.subjectbar .day'),day);setText(document.querySelector('.subjectbar .date-value'),dateText);
+ setText(document.querySelector('.subjectbar .subject'),'MÔN HỌC: '+subject.toUpperCase());setText(document.querySelector('.subjectbar .day'),'Thứ '+day);setText(document.querySelector('.subjectbar .date-value'),dateText);
  cards.forEach((card,i)=>{const unit=units.children[i];const val=sel=>card.querySelector(sel).value.trim();const unitNo=val('.raw-unit-no'),unitTitle=val('.raw-unit-title'),lesson=val('.raw-lesson-title');setText(unit.querySelector('.unit-number'),/^unit\b/i.test(unitNo)?unitNo.toUpperCase():(unitNo?'UNIT '+unitNo:''));setText(unit.querySelector('.unit-title'),unitTitle);setText(unit.querySelector('.lesson-title'),lesson);
  const objectives=val('.raw-objectives').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),list=unit.querySelector('.objectives');list.innerHTML='';objectives.forEach(value=>{const li=document.createElement('li');li.textContent=value;list.appendChild(li)});
  const content=val('.raw-content').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);let pageSection=unit.querySelector('.pages')?.closest('.section');if(!pageSection){pageSection=document.createElement('section');pageSection.className='section';pageSection.innerHTML='<h3 class="section-title">NỘI DUNG BÀI HỌC</h3><ul class="pages editable" contenteditable="true"></ul>';unit.querySelector('.unit-body').insertBefore(pageSection,unit.querySelector('.vocab').closest('.section'))}const contentList=pageSection.querySelector('.pages');contentList.innerHTML='';content.forEach(value=>{const li=document.createElement('li');li.textContent=value;contentList.appendChild(li)});
@@ -223,7 +237,7 @@ async function saveNoteImage(){
  const old=btn.textContent;btn.disabled=true;btn.textContent='Đang tạo ảnh...';
  try{
   const target=document.getElementById('sheet');
-  const canvas=await html2canvas(target,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,scrollX:0,scrollY:0,windowWidth:Math.max(document.documentElement.clientWidth,target.scrollWidth),onclone:(doc)=>{doc.querySelectorAll('.unit-tools').forEach(el=>el.style.display='none')}});
+  const canvas=await html2canvas(target,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,scrollX:0,scrollY:0,windowWidth:Math.max(document.documentElement.clientWidth,target.scrollWidth),onclone:(doc)=>{doc.querySelectorAll('.unit-tools').forEach(el=>el.style.display='none');doc.querySelectorAll('.subjectbar .subject').forEach(el=>{el.style.setProperty('font-family','Arial, sans-serif','important');el.style.setProperty('font-weight','700','important');el.style.setProperty('font-size','23px','important');el.style.setProperty('line-height','1.15','important')})}});
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   if(!blob)throw new Error('Canvas blob unavailable');
   const url=URL.createObjectURL(blob);
@@ -241,7 +255,7 @@ async function copyNoteImage(){
  const old=btn.textContent;btn.disabled=true;btn.textContent='Đang tạo ảnh...';
  try{
   const target=document.getElementById('sheet');
-  const canvas=await html2canvas(target,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,scrollX:0,scrollY:0,windowWidth:Math.max(document.documentElement.clientWidth,target.scrollWidth),onclone:(doc)=>{doc.querySelectorAll('.unit-tools').forEach(el=>el.style.display='none')}});
+  const canvas=await html2canvas(target,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,scrollX:0,scrollY:0,windowWidth:Math.max(document.documentElement.clientWidth,target.scrollWidth),onclone:(doc)=>{doc.querySelectorAll('.unit-tools').forEach(el=>el.style.display='none');doc.querySelectorAll('.subjectbar .subject').forEach(el=>{el.style.setProperty('font-family','Arial, sans-serif','important');el.style.setProperty('font-weight','700','important');el.style.setProperty('font-size','23px','important');el.style.setProperty('line-height','1.15','important')})}});
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   if(!blob)throw new Error('Canvas blob unavailable');
   await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
