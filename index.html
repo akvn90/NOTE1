@@ -52,7 +52,7 @@ button.generate-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #043b75}
 .vocab td{border-bottom:1px solid #dce1e8;padding:5px 9px;vertical-align:middle}
 .vocab tr:nth-child(odd){background:#f4f6f8}
 .vocab td:nth-child(1){color:var(--red);font-weight:800;width:34%}.vocab td:first-child{font-weight:800}
-.vocab td:nth-child(2){color:#326cb5;text-align:center;width:34%;font-size:16px}
+.vocab td:nth-child(2){color:#326cb5;text-align:left;width:34%;font-size:16px}
 .vocab td:nth-child(3){font-style:italic;width:32%}
 .homework{background:#fff4e4;border-left:8px solid var(--red);padding:9px 13px;font-size:18px;min-height:44px}
 .homework b{color:var(--red);text-decoration:underline}
@@ -192,7 +192,7 @@ const units=document.getElementById('units');
 const rawLessons=document.getElementById('rawLessons');
 const STORAGE_KEY='ntlLessonNote_externalAssets_v8';
 const lessonFields=`<div class="input-grid">
-<label>Unit mấy<input class="raw-unit-no" placeholder="Ví dụ: UNIT 5"></label>
+<label>Unit mấy<input class="raw-unit-no" placeholder="Ví dụ: 5"></label>
 <label>Tên Unit<input class="raw-unit-title" placeholder="Ví dụ: Family life"></label>
 <label class="wide">Tên lesson<input class="raw-lesson-title" placeholder="Ví dụ: Lesson 3: Reading"></label>
 <label class="wide">Mục tiêu bài học <span>(mỗi mục tiêu một dòng)</span><textarea class="raw-objectives" rows="3" placeholder="Mỗi mục tiêu một dòng"></textarea></label>
