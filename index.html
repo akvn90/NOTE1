@@ -105,9 +105,10 @@ button.generate-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #043b75}
 .homework-item:last-child{margin-bottom:0}
 
 
-/* Align the subject value with its label in both the page and html2canvas export */
-.subjectbar>div:first-child{display:flex;align-items:center;gap:7px;line-height:1.2}
-.subjectbar .subject{display:inline-flex;align-items:center;line-height:1.2;min-height:1.2em;vertical-align:middle;position:relative;top:0}
+/* Align label and subject text by typographic baseline; html2canvas-safe */
+.subjectbar>div:first-child{display:flex;align-items:baseline;gap:7px;line-height:normal}
+.subjectbar>div:first-child:first-line{line-height:normal}
+.subjectbar .subject{display:inline-block;line-height:1;font-size:23px;font-weight:800;vertical-align:baseline;position:static;transform:none;margin:0;padding:0}
 
 </style>
 </head>
