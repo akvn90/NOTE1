@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NTL – Lesson Note Editor</title>
+<style>
+:root{--blue:#0759a8;--red:#d71920;--pale:#e7f0fa;--line:#d5dce5;--ink:#242424}
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif} input,button,textarea,select{font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:#edf1f5;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.toolbar{position:sticky;top:0;z-index:10;background:#172b43;color:white;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 8px #0002}
+.toolbar strong{margin-right:auto;font-size:14px}
+button{border:0;border-radius:5px;padding:9px 13px;background:#fff;color:#18324d;font-weight:700;cursor:pointer}
+button.primary{background:#ffd36a}button:hover{filter:brightness(.94)}
+.hint{font-size:12px;opacity:.8;font-weight:400}
+.sheet{width:min(1500px,calc(100% - 28px));margin:22px auto;background:white;padding:32px 36px 42px;box-shadow:0 3px 18px #14263a20;min-height:900px}
+.masthead{display:grid;grid-template-columns:115px 175px minmax(0,1fr) 120px;align-items:center;gap:18px;padding:5px 4px 12px;border-bottom:3px solid var(--blue)}
+.masthead img{display:block;object-fit:contain;max-width:100%}
+.school{width:105px;height:105px}.cambridge{width:165px}.school-title-image{display:block;width:100%;max-width:100%;height:auto;object-fit:contain}.ismart{width:112px;justify-self:end}
+.schoolname{color:var(--blue);font-size:30px;line-height:1.12;font-weight:800;letter-spacing:.2px}
+.schoolsub{color:#d71920;font-size:17px;font-weight:800;letter-spacing:2px;margin-top:5px}
+.subjectbar{margin:34px 0 36px;background:var(--blue);color:white;display:flex;justify-content:space-between;align-items:center;padding:10px 20px;font-size:19px;gap:20px}
+.subjectbar .subject{font-weight:800;font-size:23px}
+.subjectbar input{background:transparent;border:0;color:white;font:inherit;font-weight:800;width:150px;outline:none}
+.subjectbar input::placeholder{color:#dceaff}
+.date{font-style:italic;font-weight:600;text-align:right}
+.date input{width:245px;text-align:right;font-style:italic;font-weight:600}
+.units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}.unit:only-child{grid-column:1/-1}
+.unit{border:1px solid var(--line);border-top:8px solid var(--blue);min-width:0;display:flex;flex-direction:column}
+.unit-head{background:var(--pale);text-align:center;padding:11px 14px 10px}
+.unit-number{color:var(--red);font-weight:800;letter-spacing:3px;font-size:16px}
+.unit-title{color:var(--blue);font-size:25px;font-weight:800;line-height:1.2;margin:3px 0}
+.lesson-title{font-size:19px;font-style:italic}
+.unit-body{padding:14px 20px 18px;flex:1}
+.section{margin:0 0 18px}
+.section-title{font-family:Arial,Helvetica,sans-serif!important;color:var(--blue);font-size:20px;font-weight:700;letter-spacing:.5px;margin:0 0 7px;display:flex;align-items:center;gap:9px}
+.section-title:before{content:"";width:8px;height:8px;background:var(--red);display:inline-block;flex:none}
+.section-title,.unit-number,.unit-title,.lesson-title,.objectives,.pages,.vocab,.homework{font-family:Arial,Helvetica,sans-serif!important}\n.editable{font-family:Arial,Helvetica,sans-serif!important;outline:none;white-space:pre-wrap;line-height:1.42;min-height:1.3em}
+.editable:focus{background:#fff9e8;box-shadow:0 0 0 2px #f0cf78;border-radius:2px}
+.objectives{padding-left:24px;margin:0}
+.objectives li{padding-left:2px;margin:0 0 4px;line-height:1.4}
+.objectives li::marker{color:var(--red)}
+.pages{font-size:19px}
+.vocab{width:100%;border-collapse:collapse;font-size:18px;margin-top:3px}
+.vocab td{border-bottom:1px solid #dce1e8;padding:5px 9px;vertical-align:middle}
+.vocab tr:nth-child(odd){background:#f4f6f8}
+.vocab td:nth-child(1){color:var(--red);font-weight:700;width:34%}
+.vocab td:nth-child(2){color:#326cb5;text-align:center;width:34%;font-size:16px}
+.vocab td:nth-child(3){font-style:italic;width:32%}
+
+.vocab td:first-child{position:relative;padding-right:34px}
+.vocab .delete-word{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:22px;height:22px;padding:0;border-radius:4px;background:#d71920;color:#fff;font-size:15px;line-height:22px;opacity:0;visibility:hidden;transition:opacity .12s;cursor:pointer}
+.vocab tr:hover .delete-word,.vocab tr:focus-within .delete-word{opacity:1;visibility:visible}
+.vocab .delete-word:hover{filter:brightness(.88)}
+
+.homework{background:#fff4e4;border-left:8px solid var(--red);padding:9px 13px;font-size:18px;min-height:44px}
+.homework b{color:var(--red);text-decoration:underline}
+.unit-tools{display:flex;justify-content:flex-end;gap:5px;padding:7px 10px;background:#f6f8fa;border-top:1px solid var(--line)}
+.unit-tools button{padding:6px 10px;font-size:12px;background:#e6edf5}.unit-tools button:first-child{margin-right:auto}
+@media(max-width:900px){.sheet{padding:18px}.masthead{grid-template-columns:70px 120px minmax(0,1fr) 75px;gap:8px}.school{width:65px;height:65px}.cambridge{width:115px}.ismart{width:70px}.schoolname{font-size:19px}.schoolsub{font-size:11px;letter-spacing:1px}.units{grid-template-columns:1fr}.subjectbar{margin:20px 0;flex-wrap:wrap}.date input{width:200px}}
+@page{size:A4 landscape;margin:8mm}
+@media print{
+ body{background:white}.toolbar,.unit-tools,.delete-word{display:none!important}
+ .sheet{width:100%;margin:0;padding:0;box-shadow:none;min-height:0}
+ .masthead{grid-template-columns:90px 150px 1fr 100px;gap:12px}
+ .school{width:85px;height:85px}.cambridge{width:140px}.school-title-image{width:100%}.ismart{width:95px}
+ .schoolname{font-size:24px}.schoolsub{font-size:14px}
+ .subjectbar{margin:22px 0 26px;padding:8px 16px}
+ .units{gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.unit:only-child{grid-column:1/-1}.unit{break-inside:avoid}
+ .unit-head{padding:8px}.unit-title{font-size:21px}
+ .unit-body{padding:10px 14px}.section{margin-bottom:12px}
+ .section-title{font-size:17px}.objectives li,.pages,.homework{font-size:15px}
+ .vocab{font-size:15px}.vocab td{padding:3px 7px}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+<strong>NTL · LESSON NOTE EDITOR <span class="hint">— Bấm trực tiếp vào nội dung để chỉnh sửa</span></strong>
+<button class="primary" onclick="saveNote()">Lưu nội dung</button>
+<button onclick="loadTemplate(1)">Mẫu 1 tiết</button><button onclick="loadTemplate(2)">Mẫu 2 tiết</button><button onclick="addUnit()">+ Thêm tiết</button>
+<button onclick="window.print()">In / Xuất PDF</button><button class="primary" id="copyImageBtn" onclick="copyNoteImage()">Copy ảnh vào Clipboard</button>
+<button onclick="resetNote()">Khôi phục mẫu</button>
+</div>
+<main class="sheet" id="sheet">
+<header class="masthead">
+<img class="school" src="assets/school-logo.png" alt="Logo Trường Tiểu học Nam Từ Liêm">
+<img class="cambridge" src="assets/cambridge-logo.png" alt="Cambridge International Education">
+<img class="school-title-image" src="assets/school-name.png" alt="Trường Tiểu học Nam Từ Liêm – Chương trình giáo dục tích hợp Cambridge">
+<img class="ismart" src="assets/ismart-logo.png" alt="iSmart">
+</header>
+<div class="subjectbar">
+<div>MÔN HỌC: <input value="MATHS" aria-label="Môn học"></div>
+<div class="date"><input type="text" value="Thứ Ba, ngày 01 tháng 12 năm 2026" aria-label="Ngày tháng"></div>
+</div>
+<section class="units" id="units">
+<article class="unit">
+<div class="unit-head">
+<div class="unit-number editable" contenteditable="true">UNIT 11</div>
+<div class="unit-title editable" contenteditable="true">Fractions and percentages</div>
+<div class="lesson-title editable" contenteditable="true">Lesson 11.2: Percentages</div>
+</div>
+<div class="unit-body">
+<section class="section"><h3 class="section-title">MỤC TIÊU BÀI HỌC</h3><ul class="objectives editable" contenteditable="true"><li>Hiểu <b>phần trăm (percentage)</b> là số phần trong mỗi 100 phần, ví dụ: 1% là 1 phần trong 100 phần.</li><li>Sử dụng đúng <b>kí hiệu phần trăm (%)</b>.</li></ul></section>
+<section class="section"><h3 class="section-title">NỘI DUNG BÀI HỌC</h3><div class="pages editable" contenteditable="true">Trang: <b>137 – 141</b></div></section>
+<section class="section"><h3 class="section-title">TỪ VỰNG</h3><table class="vocab"><tbody><tr><td contenteditable="true">percent</td><td contenteditable="true">/pəˈsent/</td><td contenteditable="true">phần trăm</td></tr><tr><td contenteditable="true">percentage</td><td contenteditable="true">/pəˈsen.tɪdʒ/</td><td contenteditable="true">tỉ lệ phần trăm</td></tr></tbody></table></section>
+<section class="section"><h3 class="section-title">LUYỆN TẬP TẠI NHÀ</h3><div class="homework editable" contenteditable="true">Hoàn thành bài tập sách Workbook <b>trang 130 – 135</b>.</div></section>
+</div><div class="unit-tools"><button onclick="addVocab(this)">+ Thêm từ</button><button onclick="duplicateUnit(this)">Nhân đôi tiết</button><button onclick="removeUnit(this)">Xóa tiết</button></div>
+</article>
+<article class="unit">
+<div class="unit-head">
+<div class="unit-number editable" contenteditable="true">UNIT 12</div>
+<div class="unit-title editable" contenteditable="true">Investigating 3D shapes and nets</div>
+<div class="lesson-title editable" contenteditable="true">Lesson 12.1: The properties of 3D shapes</div>
+</div>
+<div class="unit-body">
+<section class="section"><h3 class="section-title">MỤC TIÊU BÀI HỌC</h3><ul class="objectives editable" contenteditable="true"><li>Nhận biết và mô tả <b>các mặt 2D (2D faces)</b> của hình khối 3D.</li><li>Mô tả <b>đặc điểm của hình khối 3D</b> bằng các từ như “edges” (cạnh), “faces” (mặt) và “vertices” (đỉnh).</li></ul></section>
+<section class="section"><h3 class="section-title">NỘI DUNG BÀI HỌC</h3><div class="pages editable" contenteditable="true">Trang: <b>144 – 149</b></div></section>
+<section class="section"><h3 class="section-title">TỪ VỰNG</h3><table class="vocab"><tbody><tr><td contenteditable="true">cone</td><td contenteditable="true">/kəʊn/</td><td contenteditable="true">hình nón</td></tr><tr><td contenteditable="true">edge / edges</td><td contenteditable="true">/edʒ/ – /ˈedʒ.ɪz/</td><td contenteditable="true">cạnh</td></tr><tr><td contenteditable="true">face / faces</td><td contenteditable="true">/feɪs/ – /ˈfeɪ.sɪz/</td><td contenteditable="true">mặt</td></tr><tr><td contenteditable="true">prism</td><td contenteditable="true">/ˈprɪz.əm/</td><td contenteditable="true">hình lăng trụ</td></tr><tr><td contenteditable="true">pyramid</td><td contenteditable="true">/ˈpɪr.ə.mɪd/</td><td contenteditable="true">hình chóp</td></tr><tr><td contenteditable="true">vertex / vertices</td><td contenteditable="true">/ˈvɜː.teks/ – /ˈvɜː.tɪ.siːz/</td><td contenteditable="true">đỉnh</td></tr></tbody></table></section>
+<section class="section"><h3 class="section-title">LUYỆN TẬP TẠI NHÀ</h3><div class="homework editable" contenteditable="true">Hoàn thành bài tập sách Workbook <b>trang 136 – 140</b>.</div></section>
+</div><div class="unit-tools"><button onclick="addVocab(this)">+ Thêm từ</button><button onclick="duplicateUnit(this)">Nhân đôi tiết</button><button onclick="removeUnit(this)">Xóa tiết</button></div>
+</article>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const getUnits = () => document.getElementById('units');
+const STORAGE_KEY = 'ntlLessonNote_externalAssets_v4';
+
+function addDeleteControl(row){
+  const firstCell=row.querySelector('td:first-child');
+  if(!firstCell || firstCell.querySelector('.delete-word')) return;
+  const del=document.createElement('button');
+  del.type='button';
+  del.className='delete-word';
+  del.contentEditable='false';
+  del.title='Xóa từ này';
+  del.setAttribute('aria-label','Xóa dòng từ vựng');
+  del.textContent='×';
+  del.addEventListener('click',e=>{
+    e.preventDefault();
+    e.stopPropagation();
+    if(confirm('Xóa dòng từ vựng này?')) row.remove();
+  });
+  firstCell.appendChild(del);
+}
+function initWordDeleteControls(){
+  document.querySelectorAll('.vocab tbody tr').forEach(addDeleteControl);
+}
+function addVocab(btn){
+  const unit=btn.closest('.unit');
+  const tbody=unit && unit.querySelector('.vocab tbody');
+  if(!tbody) return;
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td contenteditable="true">Từ mới</td><td contenteditable="true">/phiên âm/</td><td contenteditable="true">Nghĩa</td>';
+  tbody.appendChild(tr);
+  addDeleteControl(tr);
+  tr.querySelector('td').focus();
+}
+function blankUnitFrom(template,index){
+  const clone=template.cloneNode(true);
+  clone.querySelector('.unit-number').textContent='UNIT '+index;
+  clone.querySelector('.unit-title').textContent='Tên bài học';
+  clone.querySelector('.lesson-title').textContent='Lesson ...';
+  const objectives=clone.querySelector('.objectives');
+  objectives.innerHTML='<li>Mục tiêu bài học thứ nhất.</li>';
+  clone.querySelector('.pages').innerHTML='Trang: <b>...</b>';
+  clone.querySelector('.vocab tbody').innerHTML='<tr><td contenteditable="true">Từ mới</td><td contenteditable="true">/phiên âm/</td><td contenteditable="true">Nghĩa</td></tr>';
+  clone.querySelector('.homework').textContent='Nội dung bài tập về nhà.';
+  initWordDeleteControlsFor(clone);
+  return clone;
+}
+function initWordDeleteControlsFor(root){
+  root.querySelectorAll('.vocab tbody tr').forEach(addDeleteControl);
+}
+function addUnit(){
+  const container=getUnits();
+  const first=container.querySelector('.unit');
+  if(!first) return;
+  const clone=blankUnitFrom(first,container.children.length+1);
+  container.appendChild(clone);
+}
+function removeUnit(btn){
+  const container=getUnits();
+  if(container.children.length<=1){alert('Cần giữ lại ít nhất một tiết.');return}
+  if(confirm('Xóa tiết này?')) btn.closest('.unit').remove();
+}
+function duplicateUnit(btn){
+  const container=getUnits();
+  const clone=btn.closest('.unit').cloneNode(true);
+  container.appendChild(clone);
+  initWordDeleteControlsFor(clone);
+}
+function loadTemplate(count){
+  const container=getUnits();
+  const current=container.children.length;
+  if(current>count && !confirm('Chuyển sang mẫu '+count+' tiết sẽ xóa các tiết từ tiết '+(count+1)+' trở đi. Bạn có muốn tiếp tục?')) return;
+  while(container.children.length>count) container.lastElementChild.remove();
+  while(container.children.length<count){
+    const first=container.querySelector('.unit');
+    container.appendChild(blankUnitFrom(first,container.children.length+1));
+  }
+  initWordDeleteControls();
+}
+async function copyNoteImage(){
+  const btn=document.getElementById('copyImageBtn');
+  if(typeof html2canvas==='undefined'){
+    alert('Không tải được thư viện chụp ảnh. Hãy kiểm tra kết nối Internet rồi thử lại.');
+    return;
+  }
+  if(!navigator.clipboard || typeof ClipboardItem==='undefined'){
+    alert('Trình duyệt hiện không hỗ trợ sao chép ảnh vào Clipboard ở chế độ mở file trực tiếp. Hãy mở trang bằng Chrome/Edge qua localhost hoặc HTTPS rồi thử lại.');
+    return;
+  }
+  const oldText=btn.textContent;
+  btn.disabled=true;
+  btn.textContent='Đang chụp toàn bộ NOTE...';
+  try{
+    const target=document.getElementById('sheet');
+    const width=Math.ceil(target.scrollWidth);
+    const height=Math.ceil(target.scrollHeight);
+    // Limit canvas dimensions and memory while keeping the entire note in one image.
+    const maxSide=10000;
+    const maxPixels=65000000;
+    const scale=Math.max(0.25,Math.min(1.5,maxSide/width,maxSide/height,Math.sqrt(maxPixels/(width*height))));
+    const canvas=await html2canvas(target,{
+      scale,
+      backgroundColor:'#ffffff',
+      useCORS:true,
+      allowTaint:false,
+      logging:false,
+      scrollX:0,
+      scrollY:0,
+      width,
+      height,
+      windowWidth:Math.max(document.documentElement.clientWidth,width),
+      windowHeight:Math.max(document.documentElement.clientHeight,height),
+      onclone:(clonedDoc)=>{
+        clonedDoc.querySelectorAll('.unit-tools,.delete-word').forEach(el=>el.style.display='none');
+        clonedDoc.querySelectorAll('.editable:focus').forEach(el=>el.blur());
+        clonedDoc.querySelectorAll('.editable').forEach(el=>{el.style.boxShadow='none';el.style.background='transparent'});
+      }
+    });
+    const blob=await new Promise((resolve,reject)=>{
+      canvas.toBlob(value=>value?resolve(value):reject(new Error('Không tạo được ảnh từ canvas')),'image/png');
+    });
+    await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+    btn.textContent='Đã copy ảnh!';
+    setTimeout(()=>{btn.textContent=oldText;btn.disabled=false},1500);
+  }catch(err){
+    console.error('Copy note image failed:',err);
+    alert('Chưa sao chép được ảnh. Hãy kiểm tra quyền Clipboard của trình duyệt. Nếu mở bằng file://, hãy thử mở qua localhost hoặc HTTPS. Chi tiết: '+(err && err.message ? err.message : 'lỗi không xác định'));
+    btn.textContent=oldText;
+    btn.disabled=false;
+  }
+}
+function saveNote(){
+  localStorage.setItem(STORAGE_KEY,document.getElementById('sheet').innerHTML);
+  alert('Đã lưu trên trình duyệt này.');
+}
+function loadNote(){
+  const saved=localStorage.getItem(STORAGE_KEY);
+  if(saved) document.getElementById('sheet').innerHTML=saved;
+  initWordDeleteControls();
+}
+function resetNote(){
+  if(confirm('Khôi phục nội dung mẫu ban đầu? Thao tác này sẽ xóa nội dung đang chỉnh sửa.')){
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+}
+loadNote();
+</script>
+<script>
+const units=document.getElementById('units');
+function addVocab(btn){const unit=btn.closest('.unit');const tbody=unit.querySelector('.vocab tbody');if(!tbody)return;const tr=document.createElement('tr');tr.innerHTML='<td contenteditable="true">Từ mới</td><td contenteditable="true">/phiên âm/</td><td contenteditable="true">Nghĩa</td>';tbody.appendChild(tr);tr.querySelector('td').focus()}
+function removeUnit(btn){if(units.children.length<=1){alert('Cần giữ lại ít nhất một tiết.');return}if(confirm('Xóa tiết này?'))btn.closest('.unit').remove()}
+function duplicateUnit(btn){const clone=btn.closest('.unit').cloneNode(true);units.appendChild(clone)}
+function addUnit(){const first=units.querySelector('.unit');const clone=first.cloneNode(true);clone.querySelectorAll('[contenteditable="true"]').forEach((el)=>{if(el.classList.contains('unit-number'))el.textContent='UNIT MỚI';else if(el.classList.contains('unit-title'))el.textContent='Tên bài học';else if(el.classList.contains('lesson-title'))el.textContent='Lesson ...';else if(el.classList.contains('objectives'))el.innerHTML='<li>Mục tiêu bài học thứ nhất.</li><li>Mục tiêu bài học thứ hai.</li>';else if(el.classList.contains('pages'))el.innerHTML='Trang: <b>...</b>';else if(el.classList.contains('homework'))el.textContent='Nội dung bài tập về nhà.';else if(el.closest('.vocab'))el.textContent='';});const tb=clone.querySelector('tbody');tb.innerHTML='<tr><td contenteditable="true">Từ mới</td><td contenteditable="true">/phiên âm/</td><td contenteditable="true">Nghĩa</td></tr>';units.appendChild(clone)}
+
+async function exportJPG(){
+ const btn=document.getElementById('exportJpgBtn');
+ if(typeof html2canvas==='undefined'){alert('Không tải được thư viện xuất ảnh. Hãy kiểm tra kết nối Internet rồi thử lại.');return}
+ const oldText=btn.textContent;btn.disabled=true;btn.textContent='Đang tạo ảnh...';
+ try{
+  const target=document.getElementById('sheet');
+  const canvas=await html2canvas(target,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,scrollX:0,scrollY:0,
+   windowWidth:Math.max(document.documentElement.clientWidth,target.scrollWidth),
+   onclone:(clonedDoc)=>{clonedDoc.querySelectorAll('.unit-tools').forEach(el=>el.style.display='none');}
+  });
+  const link=document.createElement('a');
+  const subject=(document.querySelector('.subjectbar input')?.value||'Lesson_Note').trim().replace(/[^a-z0-9_-]+/gi,'_');
+  link.download='NTL_Note_'+subject+'.jpg';
+  link.href=canvas.toDataURL('image/jpeg',0.94);
+  link.click();
+ }catch(err){console.error(err);alert('Xuất ảnh chưa thành công. Hãy thử lại hoặc giảm số lượng nội dung trên note.')}
+ finally{btn.disabled=false;btn.textContent=oldText}
+}
+
+function saveNote(){localStorage.setItem('ntlLessonNote_externalAssets_v3',document.getElementById('sheet').innerHTML);alert('Đã lưu trên trình duyệt này.')}
+function loadNote(){const saved=localStorage.getItem('ntlLessonNote_externalAssets_v3');if(saved)document.getElementById('sheet').innerHTML=saved}
+function resetNote(){if(confirm('Khôi phục nội dung mẫu ban đầu? Thao tác này sẽ xóa nội dung đang chỉnh sửa.')){localStorage.removeItem('ntlLessonNote_externalAssets_v3');location.reload()}}
+loadNote();
+</script>
+</body></html>
