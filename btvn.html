@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homework Note – Chấm bài tập về nhà</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--line:#dbe2ea;--blue:#d5e8f7;--yellow:#ffe59b;--bg:#f4f6f9;--green:#d5edc5;--orange:#ffcc80;--red:#ff1717;--peach:#ffc9a8;--gray:#e7e7e7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
+.wrap{max-width:1500px;margin:0 auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}.top h1{font-size:25px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 2px 8px #17203308}
+.data-entry-heading{font-size:17px;margin:0 0 12px}.settings{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:stretch}.settings>.field{padding:11px 12px;border-radius:9px;border:1px solid #d8e1eb;background:#f1f6fb;min-width:0}.settings>.field:nth-child(2){background:#fdf7e8;border-color:#eee0bd}.settings>.field:nth-child(3){background:#eff7ed;border-color:#d7e8d2}.settings>.actions{align-items:center;padding:8px;background:#f3f4f6;border-radius:9px}.field label{display:block;font-size:12px;font-weight:700;color:#526174;margin-bottom:5px}.field input{width:100%;height:39px;border:1px solid #cbd5e1;border-radius:8px;padding:0 10px;font:inherit;background:#fff}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;font-size:14px}.primary{background:#7AFFE9;color:white}.secondary{background:#e8eef5;color:#233247}.danger{background:#fee2e2;color:#991b1b}.btn:disabled{opacity:.5;cursor:not-allowed}
+.legend{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.legend-item,.status-btn{border:0;border-radius:7px;padding:5px 9px;font:inherit;white-space:nowrap}.legend-item{font-size:13px}.status-btn{cursor:pointer;font-size:12px;opacity:.52;outline:1px solid transparent;transition:.12s}.status-btn.selected{opacity:1;outline:2px solid #25364a;outline-offset:1px;font-weight:700}.s-done{background:var(--green);color:#087443}.s-short{background:var(--orange);color:#171717}.s-missing{background:var(--red);color:#fff}.s-book{background:var(--peach);color:#87420f}.s-absent{background:var(--gray);color:#333}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.section-head h2{font-size:17px;margin:0}.period-tools{display:flex;gap:8px;flex-wrap:wrap}.periods{display:flex;flex-direction:column;gap:13px}.period-card{border:1px solid var(--line);border-radius:10px;overflow:hidden}.period-title{display:flex;align-items:center;gap:10px;background:#f7f9fc;padding:9px 12px;border-bottom:1px solid var(--line)}.period-title input{border:1px solid #cbd5e1;border-radius:6px;padding:6px 8px;font:inherit;font-weight:700;max-width:230px}.period-title small{color:var(--muted)}.period-title .remove{margin-left:auto}
+.student-row,.student-header{display:grid;grid-template-columns:34px minmax(150px,190px) minmax(390px,1fr) minmax(620px,1.4fr);gap:0;align-items:stretch}.student-header{border-bottom:1px solid #cbd5e1;background:#f8fafc}.student-header>div{padding:7px 9px;font-size:12px;font-weight:700;text-align:center;border-right:1px solid #d5dde6}.student-header>div:nth-child(1),.student-header>div:nth-child(2){background:#e8f2fb}.student-header>div:nth-child(3){background:#eaf5e6}.student-header>div:nth-child(4){background:#fff5df;border-right:0}.student-row{border-bottom:1px solid #111;min-height:44px}.student-row:last-child{border-bottom:1px solid #111}.student-row>span,.student-row>.choices,.student-row>.note-controls{display:flex;align-items:center;padding:5px 9px;border-right:1px solid #e0e6ed;min-width:0}.student-row> .num,.student-row> .student-name{background:#f1f7fc}.student-row>.choices{background:#f2f8ef}.student-row>.note-controls{background:#fffaf0;border-right:0}.num{text-align:center;justify-content:center;color:#64748b}.student-name{font-weight:600}.choices{display:flex;gap:7px;flex-wrap:nowrap;align-items:center}.status-btn{padding:5px 8px;font-size:12px}.note-controls{grid-column:4;min-width:0;display:flex;align-items:center;gap:7px;min-height:38px}.note-options{display:grid;grid-template-columns:repeat(3,max-content);grid-template-rows:repeat(2,minmax(17px,auto));align-content:center;align-items:center;gap:3px 4px;min-width:0;flex:1}.note-option-btn{min-width:0;border:0;border-radius:5px;padding:3px 5px;font:9px/1.1 Arial,Helvetica,sans-serif;white-space:nowrap;cursor:pointer;opacity:.58;outline:1px solid transparent;transition:.12s}.note-option-btn.selected{opacity:1;outline:2px solid #25364a;outline-offset:1px;font-weight:700}.note-option-btn:nth-child(1){background:#ffc9a8;color:#87420f}.note-option-btn:nth-child(2){background:#d5e8f7;color:#164e78}.note-option-btn:nth-child(3){background:#ffe59b;color:#624900}.note-option-btn:nth-child(4){background:#d5edc5;color:#087443}.note-option-btn:nth-child(5){background:#eadcf8;color:#59358a}.note-input{flex:0 0 112px;width:112px;min-width:0;height:25px;border:1px solid #e2e8f0;border-radius:6px;padding:4px 6px;font:11px Arial;margin:0;background:#fff;color:#111}.note-label{display:none}.hint{color:var(--muted);font-size:12px;margin-top:10px}
+#result{display:none}.preview-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}.preview-toolbar h2{margin:0;font-size:18px}.table-scroll{width:fit-content;max-width:100%;overflow-x:auto;border:1px solid #b8c1ca;background:#fff}#captureArea{width:max-content}.note-table{border-collapse:collapse;width:max-content;min-width:0;color:#080808;font-size:15px}.note-table th,.note-table td{border:1px solid #777;padding:4px 7px}.note-table thead th{background:var(--yellow);font-weight:400;text-align:center}.note-table .head-student{background:var(--blue)}.note-table .subject{text-align:center;font-weight:700}.note-table .date{text-align:center;font-weight:700}.note-table .period-head{font-weight:700}.note-table .num-cell{text-align:center;width:38px}.note-table .name-cell{font-weight:500;min-width:180px;text-align:left}.note-table .status-cell{min-width:170px}.pill{display:inline-block;border-radius:8px;padding:1px 8px;min-width:110px}.note-table .note-cell{min-width:0;padding-left:14px;padding-right:14px;white-space:nowrap}.note-table tbody td{text-align:center}.note-table [contenteditable="true"]{cursor:text}.note-table [contenteditable="true"]:focus{outline:2px solid #5b9bd5;outline-offset:-2px;background:#fffdf0}.empty{color:#94a3b8}.footer-note{font-size:12px;color:var(--muted);margin-top:9px}
+@media(max-width:1000px){.student-row,.student-header{grid-template-columns:30px minmax(125px,170px) minmax(360px,1fr)}.student-header>div:nth-child(4){grid-column:2/4}.choices{grid-column:3/4;flex-wrap:wrap}.note-controls{grid-column:2/4}.top{align-items:flex-start;flex-direction:column}}
+@media(max-width:800px){.wrap{padding:12px}.settings{grid-template-columns:1fr 1fr}.student-row,.student-header{grid-template-columns:28px 1fr}.student-header>div:nth-child(3),.student-header>div:nth-child(4){grid-column:2/3}.student-row> .num{grid-row:1/4}.student-row> .student-name{grid-column:2/3}.choices{grid-column:2/3;flex-wrap:wrap}.note-label{display:none}.note-controls{grid-column:2/3}.top{align-items:flex-start;flex-direction:column}}
+
+
+/* Class picker: two-column layout matching the requested mock-up */
+.class-overlay{position:fixed;inset:0;background:#17203399;display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000}
+.class-dialog{width:min(920px,100%);max-height:92vh;overflow-y:auto;background:#fff;border:1px solid #d8e1eb;border-radius:14px;padding:24px 26px;box-shadow:0 18px 60px #0003}
+.class-dialog-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(220px,.95fr);column-gap:48px;align-items:start}
+.class-pane{min-width:0}
+.class-intro h2{font-size:22px;line-height:1.25;margin:0 0 12px;color:var(--ink)}
+.class-intro p{margin:0 0 24px;color:var(--muted);font-size:14px;line-height:1.5}
+.manual-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.manual-heading h3,.preset-heading h3{font-size:18px;line-height:1.3;margin:0;color:var(--ink)}
+.manual-heading .btn{white-space:nowrap;padding:10px 16px}
+.class-dialog .field label{font-size:13px;margin-bottom:8px}
+.class-dialog .field input{height:44px;font-size:15px}
+.manual-students-field{margin-top:16px}
+.class-dialog textarea{display:block;width:100%;height:375px;min-height:220px;resize:vertical;border:1px solid #cbd5e1;border-radius:8px;padding:12px;font:15px/1.5 Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+.preset-heading{text-align:center;margin:0 0 24px}
+.preset-heading h3{white-space:nowrap}
+.preset-heading p{margin:8px 0 0;color:#94a3b8;font-size:13px}
+.class-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;align-content:start}
+.class-pick{width:100%;min-height:42px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f7f9fc;color:#172033;font:600 15px Arial,Helvetica,sans-serif;cursor:pointer;transition:background .12s,border-color .12s}
+.class-pick:hover{background:#e8f2fb;border-color:#8bb6d8}
+.class-pick:active{background:#d5e8f7}
+.class-empty{grid-column:1/-1;color:#64748b;font-size:13px;text-align:center;padding:12px 4px}
+.class-error{color:#b91c1c;font-size:12px;margin-top:10px;min-height:18px}
+.current-class{display:inline-flex;align-items:center;gap:8px;background:#e8f2fb;color:#164e78;border-radius:8px;padding:7px 10px;font-weight:700;font-size:13px}
+@media(max-width:700px){
+ .class-dialog{padding:20px;max-height:94vh}
+ .class-dialog-grid{grid-template-columns:1fr;row-gap:28px}
+ .class-intro p{margin-bottom:18px}
+ .preset-heading{text-align:left;margin-bottom:12px}
+ .class-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .class-dialog textarea{height:220px}
+}
+
+
+/* Add-student modal: centered and blocks the rest of the page */
+.student-add-overlay{
+ position:fixed;
+ inset:0;
+ z-index:2000;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:rgba(15,23,42,.58);
+}
+.student-add-dialog{
+ width:min(420px,100%);
+ padding:24px;
+ background:#fff;
+ border:1px solid #dbe2ea;
+ border-radius:14px;
+ box-shadow:0 22px 70px rgba(0,0,0,.28);
+}
+.student-add-dialog h3{
+ margin:0 0 18px;
+ color:var(--ink);
+ font-size:20px;
+}
+.student-add-dialog label{
+ display:block;
+ margin-bottom:7px;
+ color:#526174;
+ font-size:13px;
+ font-weight:700;
+}
+.student-add-dialog input{
+ display:block;
+ width:100%;
+ height:44px;
+ padding:0 12px;
+ border:1px solid #cbd5e1;
+ border-radius:8px;
+ background:#fff;
+ color:var(--ink);
+ font:15px Arial,Helvetica,sans-serif;
+}
+.student-add-dialog input:focus{
+ outline:2px solid #93c5fd;
+ border-color:#7AFFE9;
+}
+.student-add-dialog .actions{
+ justify-content:flex-end;
+ margin-top:20px;
+}
+
+@media print{body{background:white}.wrap{max-width:none;padding:0}.no-print{display:none!important}#result{display:block!important}.panel{box-shadow:none;border:0;padding:0}.table-scroll{overflow:visible;border:0}}
+
+/* Global text contrast: keep all interface text solid black */
+body, body *{color:#000 !important}
+body *::placeholder{color:#000 !important;opacity:1 !important}
+.sub,.hint,.footer-note,.field label,.num,.empty,.class-intro p,
+.preset-heading p,.class-empty,.class-error,.current-class{color:#000 !important}
+.status-btn,.note-option-btn{opacity:1 !important}
+/* Slightly larger note-choice controls, still arranged in two compact rows */
+.note-option-btn{
+ font-size:10px !important;
+ line-height:1.15 !important;
+ padding:4px 6px !important;
+}
+.note-options{
+ grid-template-rows:repeat(2,minmax(20px,auto));
+ gap:4px 5px;
+}
+.note-controls{min-height:43px}
+
+</style></head>
+<body>
+<div class="class-overlay" id="classOverlay">
+ <div class="class-dialog">
+  <div class="class-dialog-grid">
+   <section class="class-pane manual">
+    <div class="class-intro">
+     <h2>Chọn hoặc nhập danh sách lớp</h2>
+     <p>Bạn có thể tự nhập lớp mới ở bên trái hoặc chọn một lớp có sẵn ở bên phải.</p>
+    </div>
+    <div class="manual-heading">
+     <h3>Nhập danh sách lớp</h3>
+     <button class="btn primary" id="loadManualClass">OK – Tải danh sách</button>
+    </div>
+    <div class="field">
+     <label for="manualClassName">Tên lớp</label>
+     <input id="manualClassName" placeholder="Ví dụ: NTL-4A6">
+    </div>
+    <div class="field manual-students-field">
+     <label for="manualStudents">Danh sách học sinh (mỗi dòng một học sinh)</label>
+     <textarea id="manualStudents" placeholder="Nguyễn Văn A&#10;Trần Thị B&#10;Lê Văn C"></textarea>
+    </div>
+   </section>
+   <section class="class-pane preset">
+    <div class="preset-heading">
+     <h3>Danh sách lớp có sẵn</h3>
+     <p>(ấn vào để tự load)</p>
+    </div>
+    <div class="class-list" id="classList"><div class="class-empty">Đang tải danh sách lớp...</div></div>
+   </section>
+  </div>
+  <div class="class-error" id="classError"></div>
+ </div>
+</div>
+<div class="student-add-overlay" id="studentAddOverlay"><div class="student-add-dialog"><h3>Thêm học sinh</h3><label for="newStudentName">Tên học sinh</label><input id="newStudentName" placeholder="Nhập tên học sinh"><div class="actions"><button class="btn secondary" id="cancelAddStudent">Hủy</button><button class="btn primary" id="confirmAddStudent">OK</button></div></div></div>
+<main class="wrap">
+<header class="top"><div><h1>Homework Note</h1><div class="sub">Chấm bài tập về nhà theo từng tiết · Chọn trạng thái trực tiếp, không cần mở danh sách.</div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="current-class" id="currentClass">Chưa chọn lớp</span><button class="btn secondary" id="changeClass">Chọn lớp</button><span class="sub" id="studentCount"></span></div></header>
+<section class="panel no-print">
+ <h2 class="data-entry-heading">Thông tin note</h2>
+ <div class="settings">
+  <div class="field"><label for="subject">Môn / lớp</label><input id="subject" value="ESL" placeholder="Ví dụ: ESL"></div>
+  <div class="field"><label for="date">Ngày</label><input id="date" type="date"></div>
+  <div class="field"><label for="className">Tiêu đề phụ (không bắt buộc)</label><input id="className" placeholder="Ví dụ: Grade 5"></div>
+  <div class="actions"><button class="btn secondary" id="addPeriod">+ Thêm tiết</button></div>
+ </div>
+ <div style="margin-top:15px"><div class="field"><label>Chú giải trạng thái</label></div><div class="legend" id="legend"></div></div>
+</section>
+<section class="panel no-print">
+ <div class="section-head"><h2>Nhập kết quả từng tiết</h2><div class="period-tools"><span class="hint">Chạm/click vào một trạng thái để chọn.</span></div></div>
+ <div id="periods" class="periods"></div>
+ <div class="hint">Ghi chú được nhập một lần cho mỗi học sinh và hiển thị ở cột “Ghi Chú” của bảng tổng hợp.</div>
+ <div class="actions" style="margin-top:16px"><button class="btn primary" id="generate">Tạo note</button><button class="btn secondary" id="reset">Đặt lại về “Làm đủ”</button><button class="btn secondary" id="addStudent">+ Thêm học sinh</button></div>
+</section>
+<section class="panel" id="result">
+ <div class="preview-toolbar no-print"><h2>Bản note đã tạo</h2><div class="actions"><button class="btn primary" id="copyImage">Copy ảnh vào clipboard</button><button class="btn secondary" id="downloadImage">Tải ảnh PNG</button><button class="btn secondary" onclick="window.print()">In note</button></div></div>
+ <div class="table-scroll" id="captureArea"></div><div class="footer-note no-print">Nếu trình duyệt không cho phép ghi ảnh vào clipboard, hãy dùng nút “Tải ảnh PNG”.</div>
+</section>
+</main>
+<script>
+const STATUSES=[
+ {id:'short',label:'Làm thiếu',cls:'s-short'},
+ {id:'done',label:'Làm đủ',cls:'s-done'},
+ {id:'missing',label:'Chưa làm',cls:'s-missing'},
+ {id:'book',label:'quên mang sách',cls:'s-book'},
+ {id:'absent',label:'con nghỉ',cls:'s-absent'}
+];
+let classes=[],currentClass='',students=[];
+let periods=[{id:1,name:'BTVN 9.1',values:{}}],notes={},noteFlags={},nextPeriodId=2;
+const NOTE_OPTIONS=['Quên mang sách học','Quên mang vở ghi','Thỉnh thoảng làm việc riêng trong giờ','Chưa chủ động ghi chép bài','Còn nói chuyện trong giờ'];
+const $=s=>document.querySelector(s);
+function dateISO(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+$('#date').value=dateISO();
+$('#legend').innerHTML=STATUSES.map(s=>`<span class="legend-item ${s.cls}">${s.label}</span>`).join('');
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ $('#studentCount').textContent=students.length?`${students.length} học sinh · ${periods.length} tiết`:'';
+ $('#currentClass').textContent=currentClass||'Chưa chọn lớp';
+ $('#periods').innerHTML=periods.map(p=>`<article class="period-card" data-period="${p.id}"><div class="period-title"><strong>Tiết</strong><input aria-label="Tên tiết" value="${esc(p.name)}" data-period-name="${p.id}"><small>${students.length} học sinh</small><button class="btn danger remove" data-remove-period="${p.id}" ${periods.length===1?'disabled':''}>Xóa tiết</button></div><div class="student-header"><div>TT</div><div>Học sinh</div><div>Chấm bài tập về nhà</div><div>Ghi chú</div></div>${students.map((name,i)=>{const chosen=p.values[name]||'done';return `<div class="student-row"><span class="num">${i+1}</span><span class="student-name">${esc(name)}</span><div class="choices">${STATUSES.map(s=>`<button type="button" class="status-btn ${s.cls} ${chosen===s.id?'selected':''}" data-p="${p.id}" data-student="${esc(name)}" data-status="${s.id}" aria-pressed="${chosen===s.id}">${s.label}</button>`).join('')}</div>${p.id===periods[0].id?`<div class="note-controls"><div class="note-options">${NOTE_OPTIONS.map((label,j)=>`<button type="button" class="note-option-btn ${((noteFlags[name]||[]).includes(j))?'selected':''}" data-note-toggle="${esc(name)}" data-note-index="${j}" aria-pressed="${((noteFlags[name]||[]).includes(j))?'true':'false'}" title="${label}">${label}</button>`).join('')}</div><input class="note-input" data-note="${esc(name)}" value="${esc(notes[name]||'')}" placeholder="Ghi thêm..." aria-label="Ghi chú bổ sung cho ${esc(name)}"></div>`:''}</div>`}).join('')}</article>`).join('');
+}
+$('#periods').addEventListener('click',e=>{const n=e.target.closest('[data-note-toggle]');if(n){const name=n.dataset.noteToggle,index=Number(n.dataset.noteIndex);const selected=noteFlags[name]||(noteFlags[name]=[]);if(selected.includes(index))noteFlags[name]=selected.filter(x=>x!==index);else selected.push(index);render();return}const b=e.target.closest('[data-status]');if(b){const p=periods.find(x=>x.id===Number(b.dataset.p));if(!p)return;p.values[b.dataset.student]=b.dataset.status;render();return}const r=e.target.closest('[data-remove-period]');if(r){periods=periods.filter(p=>p.id!==Number(r.dataset.removePeriod));render()}});
+$('#periods').addEventListener('input',e=>{if(e.target.dataset.periodName){const p=periods.find(x=>x.id===Number(e.target.dataset.periodName));if(p)p.name=e.target.value}if(e.target.dataset.note)notes[e.target.dataset.note]=e.target.value});
+
+$('#addPeriod').onclick=()=>{const values={};students.forEach(n=>values[n]='done');periods.push({id:nextPeriodId++,name:`BTVN ${periods.length+1}`,values});render()};
+$('#reset').onclick=()=>{if(!confirm('Đặt lại toàn bộ trạng thái về “Làm đủ” và xóa ghi chú?'))return;periods.forEach(p=>{p.values={};students.forEach(n=>p.values[n]='done')});notes={};noteFlags={};render();$('#result').style.display='none'};
+function activateClass(className,names){
+ const cleanName=String(className||'').trim();
+ const cleanNames=names.map(x=>String(x||'').trim()).filter(Boolean);
+ if(!cleanName){$('#classError').textContent='Vui lòng nhập tên lớp.';return}
+ if(!cleanNames.length){$('#classError').textContent='Vui lòng nhập ít nhất một học sinh.';return}
+ currentClass=cleanName;students=cleanNames;
+ periods.forEach(p=>{p.values={};students.forEach(n=>p.values[n]='done')});
+ notes={};noteFlags={};$('#classOverlay').style.display='none';$('#result').style.display='none';$('#classError').textContent='';render();
+}
+function parseStudentLines(raw){
+ return String(raw||'').replace(/\r/g,'').split('\n').map(line=>{
+  const cells=line.split('\t').map(x=>x.trim()).filter(Boolean);
+  return cells[0]||line.trim();
+ }).filter(Boolean);
+}
+async function loadClassList(){
+ const list=$('#classList');
+ try{
+  const res=await fetch('./Class/class.json',{cache:'no-store'});
+  if(!res.ok)throw Error(`Không đọc được Class/class.json (HTTP ${res.status}).`);
+  const data=await res.json();
+  if(!Array.isArray(data.classes))throw Error('class.json cần có mảng "classes".');
+  classes=data.classes;
+  list.innerHTML=classes.length?classes.map((c,i)=>`<button type="button" class="class-pick" data-class-index="${i}">${esc(c.name||`Lớp ${i+1}`)}</button>`).join(''):'<div class="class-empty">Chưa có lớp nào trong class.json.</div>';
+ }catch(err){list.innerHTML='<div class="class-empty">Không tải được danh sách lớp có sẵn.</div>';$('#classError').textContent=err.message+' Nếu đang mở bằng file://, hãy chạy bằng GitHub Pages hoặc Live Server.'}
+}
+$('#loadManualClass').onclick=()=>activateClass($('#manualClassName').value,parseStudentLines($('#manualStudents').value));
+$('#classList').addEventListener('click',e=>{const b=e.target.closest('[data-class-index]');if(!b)return;const selected=classes[Number(b.dataset.classIndex)];if(!selected||!Array.isArray(selected.students)||!selected.students.every(x=>typeof x==='string')){$('#classError').textContent='Dữ liệu học sinh của lớp này không hợp lệ.';return}activateClass(selected.name,selected.students)});
+$('#changeClass').onclick=()=>{$('#classOverlay').style.display='flex';$('#classError').textContent=''};
+$('#addStudent').onclick=()=>{if(!students.length){alert('Vui lòng chọn lớp trước.');return}$('#newStudentName').value='';$('#studentAddOverlay').style.display='flex';$('#newStudentName').focus()};
+$('#cancelAddStudent').onclick=()=>{$('#studentAddOverlay').style.display='none'};
+function confirmAddStudent(){
+ const name=$('#newStudentName').value.trim();
+ if(!name){alert('Vui lòng nhập tên học sinh.');return}
+ if(students.some(x=>x.toLocaleLowerCase()===name.toLocaleLowerCase())){alert('Học sinh này đã có trong danh sách.');return}
+ students.push(name);periods.forEach(p=>{p.values[name]='done'});notes[name]='';noteFlags[name]=[];
+ $('#studentAddOverlay').style.display='none';$('#result').style.display='none';render();
+}
+$('#confirmAddStudent').onclick=confirmAddStudent;
+$('#newStudentName').addEventListener('keydown',e=>{if(e.key==='Enter')confirmAddStudent()});
+function buildTable(){
+ const subject=esc($('#subject').value||'');const dateRaw=$('#date').value;let dateText='';if(dateRaw){const [y,m,d]=dateRaw.split('-');dateText=`${Number(d)}-${Number(m)}-${y}`}
+ const classLabel=esc(currentClass||'');
+ let html=`<table class="note-table"><thead><tr><th class="head-student" rowspan="3" contenteditable="true" spellcheck="false">TT</th><th class="head-student" rowspan="3" contenteditable="true" spellcheck="false">Học Sinh</th><th colspan="${periods.length+1}" class="subject" contenteditable="true" spellcheck="false">${subject}${classLabel?` · ${classLabel}`:''}</th></tr><tr><th colspan="${periods.length+1}" class="date" contenteditable="true" spellcheck="false">${dateText}</th></tr><tr>${periods.map(p=>`<th class="period-head" contenteditable="true" spellcheck="false">${esc(p.name)}</th>`).join('')}<th contenteditable="true" spellcheck="false">Ghi Chú</th></tr></thead><tbody>`;
+ students.forEach((name,i)=>{html+=`<tr><td class="num-cell" contenteditable="true" spellcheck="false">${i+1}</td><td class="name-cell" contenteditable="true" spellcheck="false">${esc(name)}</td>`;periods.forEach(p=>{const s=STATUSES.find(x=>x.id===p.values[name]);html+=`<td class="status-cell" contenteditable="true" spellcheck="false">${s?`<span class="pill ${s.cls}">${s.label}</span>`:''}</td>`});const selectedNotes=(noteFlags[name]||[]).sort((a,b)=>a-b).map(j=>NOTE_OPTIONS[j]);const extra=(notes[name]||'').trim();const combined=[...selectedNotes,extra].filter(Boolean).join(', ');html+=`<td class="note-cell" contenteditable="true" spellcheck="false">${esc(combined)}</td></tr>`});
+ html+='</tbody></table>';$('#captureArea').innerHTML=html;$('#result').style.display='block';$('#result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('#generate').onclick=buildTable;
+async function canvasBlob(){if(!window.html2canvas)throw Error('Thư viện tạo ảnh chưa tải xong. Kiểm tra kết nối Internet rồi thử lại.');const el=$('#captureArea');const canvas=await html2canvas(el,{backgroundColor:'#ffffff',scale:2,useCORS:true});return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))}
+$('#copyImage').onclick=async()=>{try{const blob=await canvasBlob();if(!navigator.clipboard||!window.ClipboardItem)throw Error('Trình duyệt không hỗ trợ copy ảnh.');await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);alert('Đã copy ảnh note vào clipboard.')}catch(e){alert(`${e.message||e}\nBạn có thể dùng nút Tải ảnh PNG.`)}};
+$('#downloadImage').onclick=async()=>{try{const blob=await canvasBlob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`homework-note-${$('#date').value||'note'}.png`;a.click();URL.revokeObjectURL(url)}catch(e){alert(e.message||e)}};
+render();
+loadClassList();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</body></html>
