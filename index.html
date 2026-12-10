@@ -19,9 +19,8 @@ button.generate-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #043b75}
 .toolbar button.action-copy{background:#ffe5a8;color:#654300}
 .hint{font-size:12px;opacity:.8;font-weight:400}
 .sheet{width:min(1500px,calc(100% - 28px));margin:22px auto;background:white;padding:32px 36px 42px;box-shadow:0 3px 18px #14263a20;min-height:900px}
-.masthead{display:grid;grid-template-columns:115px 175px minmax(0,1fr) 120px;align-items:center;gap:18px;padding:5px 4px 12px;border-bottom:3px solid var(--blue)}
-.masthead img{display:block;object-fit:contain;max-width:100%}
-.school{width:105px;height:105px}.cambridge{width:165px}.school-title-image{display:block;width:60%;max-width:60%;height:auto;object-fit:contain;justify-self:center}.ismart{width:112px;justify-self:end}
+.masthead{display:block;width:100%;padding:5px 4px 12px;border-bottom:3px solid var(--blue)}
+.masthead img{display:block;width:100%;max-width:100%;height:auto;object-fit:contain}
 .schoolname{color:var(--blue);font-size:30px;line-height:1.12;font-weight:800;letter-spacing:.2px}
 .schoolsub{color:#d71920;font-size:17px;font-weight:800;letter-spacing:2px;margin-top:5px}
 .subjectbar{font-family:Arial,Helvetica,sans-serif!important;margin:34px 0 36px;background:var(--blue);color:white;display:flex;justify-content:space-between;align-items:center;padding:10px 20px;font-size:19px;gap:20px}
@@ -66,15 +65,15 @@ button.generate-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #043b75}
 .input-panel-head h2{margin:0 0 5px;color:#0759a8;font-size:19px}.input-panel-head p{margin:0;color:#5d6875;font-size:13px}
 .input-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .input-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#34465a;min-width:0}
-.input-grid label span{font-weight:400;color:#687789}.input-grid input,.input-grid textarea{width:100%;border:1px solid #cbd5e1;border-radius:5px;padding:9px 10px;font-size:14px;color:#1f2937;background:#fff;outline:none}
-.input-grid input:focus,.input-grid textarea:focus{border-color:#0759a8;box-shadow:0 0 0 2px #0759a822}.input-grid textarea{resize:vertical;line-height:1.45}.input-grid .wide{grid-column:span 2}.input-foot{margin-top:12px;color:#697586;font-size:12px}.input-foot code{background:#f0f3f7;padding:2px 5px;border-radius:3px}
+.input-grid label span{font-weight:400;color:#687789}.input-grid input,.input-grid textarea,.input-grid select{width:100%;border:1px solid #cbd5e1;border-radius:5px;padding:9px 10px;font-size:14px;color:#1f2937;background:#fff;outline:none}
+.input-grid input:focus,.input-grid textarea:focus,.input-grid select:focus{border-color:#0759a8;box-shadow:0 0 0 2px #0759a822}.input-grid textarea{resize:vertical;line-height:1.45}.input-grid .wide{grid-column:span 2}.input-foot{margin-top:12px;color:#697586;font-size:12px}.input-foot code{background:#f0f3f7;padding:2px 5px;border-radius:3px}
 .subjectbar .subject{display:inline-block;min-width:80px}.subjectbar .date-value{white-space:nowrap;min-width:max-content}.date-inputs{display:flex;gap:6px}.date-inputs input{text-align:center}.date-inputs input:nth-child(1),.date-inputs input:nth-child(2){max-width:90px}.date-inputs input:nth-child(3){max-width:120px}.subjectbar .date{display:flex;justify-content:flex-end;gap:4px;flex-wrap:wrap}.subjectbar .editable{outline:none}.subjectbar .editable:focus{background:#fff9e8;color:inherit}
 .raw-lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.raw-lesson{border:1px solid #cbd5e1;border-top:5px solid var(--blue);border-radius:6px;padding:14px;min-width:0}.raw-lesson h3{margin:0 0 12px;color:var(--blue);font-size:15px}.raw-lesson .input-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.raw-lesson .input-grid .wide{grid-column:span 2}.template-status{font-size:12px;color:#687789;margin-top:8px}
 @media(max-width:900px){.input-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.input-grid .wide{grid-column:span 2}.input-panel-head{align-items:flex-start}}
 @media(max-width:520px){.date{min-width:0;white-space:normal;flex-wrap:wrap}.units{grid-template-columns:1fr}.raw-lessons{grid-template-columns:1fr}.input-grid{grid-template-columns:1fr}.input-grid .wide{grid-column:span 1}.input-panel{padding:14px}.input-panel-head{flex-direction:column}}
 @media print{.input-panel{display:none!important}}
 
-@media(max-width:900px){.sheet{padding:18px}.masthead{grid-template-columns:70px 120px minmax(0,1fr) 75px;gap:8px}.school{width:65px;height:65px}.cambridge{width:115px}.ismart{width:70px}.schoolname{font-size:19px}.schoolsub{font-size:11px;letter-spacing:1px}.units{grid-template-columns:repeat(2,minmax(0,1fr))}.subjectbar{margin:20px 0;flex-wrap:wrap}.date input{width:200px}}
+@media(max-width:900px){.sheet{padding:18px}.units{grid-template-columns:repeat(2,minmax(0,1fr))}.subjectbar{margin:20px 0;flex-wrap:wrap}.date input{width:200px}}
 @page{size:A4 landscape;margin:8mm}
 @media print{
  body{background:white}.toolbar,.unit-tools{display:none!important}
@@ -129,6 +128,7 @@ button.generate-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #043b75}
 <body>
 <div class="toolbar">
 <strong>NTL · LESSON NOTE EDITOR <span class="hint">— Bấm trực tiếp vào nội dung để chỉnh sửa</span></strong>
+
 <button class="primary" onclick="window.open('https://akvn90.github.io/NOTE1/Homework.html', '_blank')">TẠO HOMEWORK</button>
 <button onclick="loadTemplate(1)">Mẫu 1 tiết</button><button onclick="loadTemplate(2)">Mẫu 2 tiết</button><button onclick="addUnit()">+ Thêm tiết</button>
 <button class="action-image" id="saveImageBtn" onclick="saveNoteImage()">Lưu thành ảnh</button><button class="action-copy" id="copyImageBtn" onclick="copyNoteImage()">Copy ảnh vào Clipboard</button>
@@ -137,8 +137,17 @@ button.generate-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #043b75}
 
 <section class="input-panel" id="inputPanel">
   <div class="input-panel-head"><div><h2>NHẬP DỮ LIỆU THÔ</h2><p>Điền thông tin một lần, sau đó bấm “Tạo note”. Nội dung note vẫn có thể chỉnh sửa trực tiếp.</p></div><button class="generate-btn" onclick="generateNote()">TẠO NOTE</button></div>
-  <div class="input-grid common-grid">
-    <label>Môn học<input id="rawSubject" placeholder="Ví dụ: ENGLISH"></label>
+  <div class="input-grid common-grid"> 
+    <label>Trường
+      <select id="schoolSelect" onchange="changeSchoolHeader(this.value)">
+        <option value="1" selected>Nam Từ Liêm</option>
+        <option value="2">Sài Đồng</option>
+        <option value="3">Bắc Từ Liêm</option>
+        <option value="4">Hoàng Mai</option>
+        <option value="5">Chu Văn An</option>
+      </select>
+    </label>
+	<label>Môn học<input id="rawSubject" placeholder="Ví dụ: ENGLISH"></label>
     <label>Thứ<input id="rawDay" placeholder="Ví dụ: Hai"></label>
     <label>Ngày / Tháng / Năm<div class="date-inputs"><input id="rawDateDay" type="number" min="1" max="31" placeholder="Ngày" aria-label="Ngày"><input id="rawDateMonth" type="number" min="1" max="12" placeholder="Tháng" aria-label="Tháng"><input id="rawDateYear" type="number" min="1900" max="2200" placeholder="Năm" aria-label="Năm"></div></label>
   </div>
@@ -148,10 +157,7 @@ button.generate-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #043b75}
 
 <main class="sheet" id="sheet">
 <header class="masthead">
-<img class="school" src="assets/school-logo.png" alt="Logo Trường Tiểu học Nam Từ Liêm">
-<img class="cambridge" src="assets/cambridge-logo.png" alt="Cambridge International Education">
-<img class="school-title-image" src="assets/school-name.png" alt="Trường Tiểu học Nam Từ Liêm – Chương trình giáo dục tích hợp Cambridge">
-<img class="ismart" src="assets/ismart-logo.png" alt="iSmart">
+<img class="school-title-image" src="assets/header-1.png" alt="Trường Tiểu học Nam Từ Liêm – Chương trình giáo dục tích hợp Cambridge">
 </header>
 <div class="subjectbar">
 <div><span class="subject editable" contenteditable="true">MÔN HỌC: MATHS</span></div>
@@ -230,36 +236,105 @@ function generateNote(){
  const box=unit.querySelector('.homework');box.innerHTML='';[...card.querySelectorAll('.homework-input-item')].forEach((task,index)=>{const homework=task.querySelector('.raw-homework').value.trim(),pages=task.querySelector('.raw-pages').value.trim();if(!homework&&!pages)return;const row=document.createElement('div');row.className='homework-item';if(homework){const span=document.createElement('span');span.textContent=homework;row.appendChild(span)}if(pages){if(homework)row.appendChild(document.createTextNode(' '));const b=document.createElement('b');b.textContent='Trang '+pages;b.style.color='#c62828';b.style.textDecoration='underline';row.appendChild(b)}box.appendChild(row)})
  });document.getElementById('sheet').scrollIntoView({behavior:'smooth',block:'start'});
 }
+async function waitForNoteImages(target){
+ const images=[...target.querySelectorAll('img')];
+ await Promise.all(images.map(img=>{
+  if(img.complete)return Promise.resolve();
+  return new Promise(resolve=>{
+   const done=()=>resolve();
+   img.addEventListener('load',done,{once:true});
+   img.addEventListener('error',done,{once:true});
+  });
+ }));
+ const failed=images.filter(img=>!img.complete||img.naturalWidth===0);
+ if(failed.length){
+  const names=failed.map(img=>img.getAttribute('alt')||img.getAttribute('src')||'Hình ảnh').join(', ');
+  throw new Error('Một số hình ảnh chưa tải được: '+names+'. Hãy kiểm tra thư mục assets nằm cạnh file HTML.');
+ }
+}
+
+async function createNoteBlob(){
+ if(typeof html2canvas==='undefined')throw new Error('Không tải được thư viện tạo ảnh. Hãy kiểm tra kết nối Internet.');
+ const target=document.getElementById('sheet');
+ await waitForNoteImages(target);
+ const canvas=await html2canvas(target,{
+  scale:2,backgroundColor:'#ffffff',useCORS:true,allowTaint:false,logging:false,
+  scrollX:0,scrollY:0,
+  windowWidth:Math.max(document.documentElement.clientWidth,target.scrollWidth),
+  onclone:(doc)=>{
+   doc.querySelectorAll('.unit-tools').forEach(el=>el.style.display='none');
+   doc.querySelectorAll('.subjectbar .subject').forEach(el=>{
+    el.style.setProperty('font-family','Arial, sans-serif','important');
+    el.style.setProperty('font-weight','700','important');
+    el.style.setProperty('font-size','23px','important');
+    el.style.setProperty('line-height','1.15','important');
+   });
+  }
+ });
+ const blob=await new Promise((resolve,reject)=>{
+  try{canvas.toBlob(result=>result?resolve(result):reject(new Error('Trình duyệt không tạo được ảnh PNG từ Canvas.')),'image/png')}
+  catch(err){reject(err)}
+ });
+ return blob;
+}
+
 async function saveNoteImage(){
  const btn=document.getElementById('saveImageBtn');
- if(typeof html2canvas==='undefined'){alert('Không tải được thư viện tạo ảnh. Hãy kiểm tra kết nối Internet.');return}
  const old=btn.textContent;btn.disabled=true;btn.textContent='Đang tạo ảnh...';
  try{
-  const target=document.getElementById('sheet');
-  const canvas=await html2canvas(target,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,scrollX:0,scrollY:0,windowWidth:Math.max(document.documentElement.clientWidth,target.scrollWidth),onclone:(doc)=>{doc.querySelectorAll('.unit-tools').forEach(el=>el.style.display='none');doc.querySelectorAll('.subjectbar .subject').forEach(el=>{el.style.setProperty('font-family','Arial, sans-serif','important');el.style.setProperty('font-weight','700','important');el.style.setProperty('font-size','23px','important');el.style.setProperty('line-height','1.15','important')})}});
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-  if(!blob)throw new Error('Canvas blob unavailable');
+  const blob=await createNoteBlob();
   const url=URL.createObjectURL(blob);
-  const link=document.createElement('a');link.href=url;
+  const link=document.createElement('a');
+  link.href=url;
   link.download='NTL-Lesson-Note-'+new Date().toISOString().slice(0,10)+'.png';
   document.body.appendChild(link);link.click();link.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
-  btn.textContent='Đã lưu ảnh';setTimeout(()=>{btn.textContent=old;btn.disabled=false},1300);
- }catch(err){console.error(err);alert('Không lưu được ảnh. Hãy kiểm tra xem các hình ảnh trong mẫu đã tải đầy đủ chưa rồi thử lại.');btn.textContent=old;btn.disabled=false}
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  btn.textContent='Đã lưu ảnh';
+  setTimeout(()=>{btn.textContent=old;btn.disabled=false},1300);
+ }catch(err){
+  console.error('Lỗi lưu ảnh:',err);
+  alert('Không lưu được ảnh: '+(err.message||err));
+  btn.textContent=old;btn.disabled=false;
+ }
 }
+
 async function copyNoteImage(){
  const btn=document.getElementById('copyImageBtn');
- if(!window.isSecureContext||!navigator.clipboard||!window.ClipboardItem){alert('Trình duyệt chưa cấp quyền Clipboard. Hãy mở trang bằng HTTPS (GitHub Pages) và thử lại.');return}
- if(typeof html2canvas==='undefined'){alert('Không tải được thư viện tạo ảnh. Hãy kiểm tra kết nối Internet.');return}
+ if(!navigator.clipboard||!window.ClipboardItem){
+  alert('Trình duyệt hiện không cung cấp Clipboard API để copy ảnh. Hãy thử trên Chrome/Edge mới nhất.');
+  return;
+ }
  const old=btn.textContent;btn.disabled=true;btn.textContent='Đang tạo ảnh...';
  try{
-  const target=document.getElementById('sheet');
-  const canvas=await html2canvas(target,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,scrollX:0,scrollY:0,windowWidth:Math.max(document.documentElement.clientWidth,target.scrollWidth),onclone:(doc)=>{doc.querySelectorAll('.unit-tools').forEach(el=>el.style.display='none');doc.querySelectorAll('.subjectbar .subject').forEach(el=>{el.style.setProperty('font-family','Arial, sans-serif','important');el.style.setProperty('font-weight','700','important');el.style.setProperty('font-size','23px','important');el.style.setProperty('line-height','1.15','important')})}});
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-  if(!blob)throw new Error('Canvas blob unavailable');
-  await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
-  btn.textContent='Đã copy ảnh';setTimeout(()=>{btn.textContent=old;btn.disabled=false},1300);
- }catch(err){console.error(err);alert('Không copy được ảnh. Hãy kiểm tra quyền Clipboard của trình duyệt và thử lại.');btn.textContent=old;btn.disabled=false}
+  // Truyền Promise<Blob> vào ClipboardItem và gọi clipboard.write ngay trong
+  // lượt click, tránh mất transient user activation khi html2canvas chạy lâu.
+  const blobPromise=createNoteBlob();
+  const item=new ClipboardItem({'image/png':blobPromise});
+  await navigator.clipboard.write([item]);
+  btn.textContent='Đã copy ảnh';
+  setTimeout(()=>{btn.textContent=old;btn.disabled=false},1300);
+ }catch(err){
+  console.error('Lỗi copy ảnh:',err);
+  let message=err.message||String(err);
+  if(err.name==='NotAllowedError')message='Trình duyệt từ chối quyền ghi Clipboard. Hãy kiểm tra quyền trang web hoặc thử nhấn lại nút.';
+  else if(err.name==='SecurityError')message='Trình duyệt chặn truy cập ảnh/Clipboard vì giới hạn bảo mật của file://. Hãy thử mở bằng Chrome/Edge hoặc HTTPS.';
+  alert('Không copy được ảnh: '+message+'\nBạn vẫn có thể dùng nút “Lưu thành ảnh”.');
+  btn.textContent=old;btn.disabled=false;
+ }
+}
+function changeSchoolHeader(schoolNumber){
+ const header=document.querySelector('.masthead img');
+ if(!header)return;
+ const number=Math.max(1,Math.min(5,parseInt(schoolNumber,10)||1));
+ header.src=`assets/header-${number}.png`;
+ const schoolNames={
+  1:'Trường Tiểu học Nam Từ Liêm',
+  2:'Trường Tiểu học Sài Đồng',
+  3:'Trường Tiểu học Bắc Từ Liêm',
+  4:'Trường Tiểu học Hoàng Mai',
+  5:'Trường Chu Văn An'
+ };
+ header.alt=schoolNames[number]||'Logo trường';
 }
 syncRawLessonCount(units.children.length);
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
