@@ -193,7 +193,7 @@ body *::placeholder{color:#000 !important;opacity:1 !important}
 </div>
 <div class="student-add-overlay" id="studentAddOverlay"><div class="student-add-dialog"><h3>Thêm học sinh</h3><label for="newStudentName">Tên học sinh</label><input id="newStudentName" placeholder="Nhập tên học sinh"><div class="actions"><button class="btn secondary" id="cancelAddStudent">Hủy</button><button class="btn primary" id="confirmAddStudent">OK</button></div></div></div>
 <main class="wrap">
-<header class="top"><div><h1>Homework Note</h1><div class="sub">Chấm bài tập về nhà theo từng tiết · Chọn trạng thái trực tiếp, không cần mở danh sách.</div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="current-class" id="currentClass">Chưa chọn lớp</span><button class="btn secondary" id="changeClass">Chọn lớp</button><span class="sub" id="studentCount"></span></div></header>
+<header class="top"><div><h1>Homework Note</h1><div class="sub">Chấm bài tập về nhà theo từng tiết · Chọn trạng thái trực tiếp, không cần mở danh sách.</div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="current-class" id="currentClass">Chưa chọn lớp</span><button class="btn secondary" id="changeClass">Chọn lớp</button><button class="btn danger" id="resetPage">Khôi Phục Mẫu - Reset</button><span class="sub" id="studentCount"></span></div></header>
 <section class="panel no-print">
  <h2 class="data-entry-heading">Thông tin note</h2>
  <div class="settings">
@@ -236,11 +236,11 @@ function render(){
  $('#currentClass').textContent=currentClass||'Chưa chọn lớp';
  $('#periods').innerHTML=periods.map(p=>`<article class="period-card" data-period="${p.id}"><div class="period-title"><strong>Tiết</strong><input aria-label="Tên tiết" value="${esc(p.name)}" data-period-name="${p.id}"><small>${students.length} học sinh</small><span class="bulk-label">Chọn tất cả:</span><div class="bulk-statuses" aria-label="Chọn trạng thái cho toàn bộ học sinh">${STATUSES.map(s=>`<button type="button" class="bulk-status-btn ${s.cls}" data-set-all="${p.id}" data-status="${s.id}" title="Đặt tất cả học sinh thành: ${s.label}">${s.label}</button>`).join('')}</div><button class="btn danger remove" data-remove-period="${p.id}" ${periods.length===1?'disabled':''}>Xóa tiết</button></div><div class="student-header"><div>TT</div><div>Học sinh</div><div>Chấm bài tập về nhà</div><div>Ghi chú</div></div>${students.map((name,i)=>{const chosen=p.values[name]||'done';return `<div class="student-row"><span class="num">${i+1}</span><span class="student-name">${esc(name)}</span><div class="choices">${STATUSES.map(s=>`<button type="button" class="status-btn ${s.cls} ${chosen===s.id?'selected':''}" data-p="${p.id}" data-student="${esc(name)}" data-status="${s.id}" aria-pressed="${chosen===s.id}">${s.label}</button>`).join('')}</div>${p.id===periods[0].id?`<div class="note-controls"><div class="note-options">${NOTE_OPTIONS.map((label,j)=>`<button type="button" class="note-option-btn ${((noteFlags[name]||[]).includes(j))?'selected':''}" data-note-toggle="${esc(name)}" data-note-index="${j}" aria-pressed="${((noteFlags[name]||[]).includes(j))?'true':'false'}" title="${label}">${label}</button>`).join('')}</div><input class="note-input" data-note="${esc(name)}" value="${esc(notes[name]||'')}" placeholder="Ghi thêm..." aria-label="Ghi chú bổ sung cho ${esc(name)}"></div>`:''}</div>`}).join('')}</article>`).join('');
 }
-$('#periods').addEventListener('click',e=>{const n=e.target.closest('[data-note-toggle]');if(n){const name=n.dataset.noteToggle,index=Number(n.dataset.noteIndex);const selected=noteFlags[name]||(noteFlags[name]=[]);if(selected.includes(index))noteFlags[name]=selected.filter(x=>x!==index);else selected.push(index);render();return}const all=e.target.closest('[data-set-all]');if(all){const p=periods.find(x=>x.id===Number(all.dataset.setAll));if(!p)return;students.forEach(name=>{p.values[name]=all.dataset.status});render();return}const b=e.target.closest('[data-status]');if(b){const p=periods.find(x=>x.id===Number(b.dataset.p));if(!p)return;p.values[b.dataset.student]=b.dataset.status;render();return}const r=e.target.closest('[data-remove-period]');if(r){periods=periods.filter(p=>p.id!==Number(r.dataset.removePeriod));render()}});
-$('#periods').addEventListener('input',e=>{if(e.target.dataset.periodName){const p=periods.find(x=>x.id===Number(e.target.dataset.periodName));if(p)p.name=e.target.value}if(e.target.dataset.note)notes[e.target.dataset.note]=e.target.value});
+$('#periods').addEventListener('click',e=>{const n=e.target.closest('[data-note-toggle]');if(n){const name=n.dataset.noteToggle,index=Number(n.dataset.noteIndex);const selected=noteFlags[name]||(noteFlags[name]=[]);if(selected.includes(index))noteFlags[name]=selected.filter(x=>x!==index);else selected.push(index);render();scheduleDraftSave();return}const all=e.target.closest('[data-set-all]');if(all){const p=periods.find(x=>x.id===Number(all.dataset.setAll));if(!p)return;students.forEach(name=>{p.values[name]=all.dataset.status});render();scheduleDraftSave();return}const b=e.target.closest('[data-status]');if(b){const p=periods.find(x=>x.id===Number(b.dataset.p));if(!p)return;p.values[b.dataset.student]=b.dataset.status;render();scheduleDraftSave();return}const r=e.target.closest('[data-remove-period]');if(r){periods=periods.filter(p=>p.id!==Number(r.dataset.removePeriod));render();scheduleDraftSave()}});
+$('#periods').addEventListener('input',e=>{if(e.target.dataset.periodName){const p=periods.find(x=>x.id===Number(e.target.dataset.periodName));if(p)p.name=e.target.value;scheduleDraftSave()}if(e.target.dataset.note){notes[e.target.dataset.note]=e.target.value;scheduleDraftSave()}});
 
-$('#addPeriod').onclick=()=>{const values={};students.forEach(n=>values[n]='done');periods.push({id:nextPeriodId++,name:`BTVN ${periods.length+1}`,values});render()};
-$('#reset').onclick=()=>{if(!confirm('Đặt lại toàn bộ trạng thái về “Làm đủ” và xóa ghi chú?'))return;periods.forEach(p=>{p.values={};students.forEach(n=>p.values[n]='done')});notes={};noteFlags={};render();$('#result').style.display='none'};
+$('#addPeriod').onclick=()=>{const values={};students.forEach(n=>values[n]='done');periods.push({id:nextPeriodId++,name:`BTVN ${periods.length+1}`,values});render();scheduleDraftSave()};
+$('#reset').onclick=()=>{if(!confirm('Đặt lại toàn bộ trạng thái về “Làm đủ” và xóa ghi chú?'))return;periods.forEach(p=>{p.values={};students.forEach(n=>p.values[n]='done')});notes={};noteFlags={};render();$('#result').style.display='none';scheduleDraftSave()};
 function activateClass(className,names){
  const cleanName=String(className||'').trim();
  const cleanNames=names.map(x=>String(x||'').trim()).filter(Boolean);
@@ -248,7 +248,7 @@ function activateClass(className,names){
  if(!cleanNames.length){$('#classError').textContent='Vui lòng nhập ít nhất một học sinh.';return}
  currentClass=cleanName;students=cleanNames;
  periods.forEach(p=>{p.values={};students.forEach(n=>p.values[n]='done')});
- notes={};noteFlags={};$('#classOverlay').style.display='none';$('#result').style.display='none';$('#classError').textContent='';render();
+ notes={};noteFlags={};$('#classOverlay').style.display='none';$('#result').style.display='none';$('#classError').textContent='';render();scheduleDraftSave();
 }
 function parseStudentLines(raw){
  return String(raw||'').replace(/\r/g,'').split('\n').map(line=>{
@@ -292,7 +292,7 @@ function confirmAddStudent(){
  if(!name){alert('Vui lòng nhập tên học sinh.');return}
  if(students.some(x=>x.toLocaleLowerCase()===name.toLocaleLowerCase())){alert('Học sinh này đã có trong danh sách.');return}
  students.push(name);periods.forEach(p=>{p.values[name]='done'});notes[name]='';noteFlags[name]=[];
- $('#studentAddOverlay').style.display='none';$('#result').style.display='none';render();
+ $('#studentAddOverlay').style.display='none';$('#result').style.display='none';render();scheduleDraftSave();
 }
 $('#confirmAddStudent').onclick=confirmAddStudent;
 $('#newStudentName').addEventListener('keydown',e=>{if(e.key==='Enter')confirmAddStudent()});
@@ -307,7 +307,180 @@ $('#generate').onclick=buildTable;
 async function canvasBlob(){if(!window.html2canvas)throw Error('Thư viện tạo ảnh chưa tải xong. Kiểm tra kết nối Internet rồi thử lại.');const el=$('#captureArea');const canvas=await html2canvas(el,{backgroundColor:'#ffffff',scale:2,useCORS:true});return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))}
 $('#copyImage').onclick=async()=>{try{const blob=await canvasBlob();if(!navigator.clipboard||!window.ClipboardItem)throw Error('Trình duyệt không hỗ trợ copy ảnh.');await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);alert('Đã copy ảnh note vào clipboard.')}catch(e){alert(`${e.message||e}\nBạn có thể dùng nút Tải ảnh PNG.`)}};
 $('#downloadImage').onclick=async()=>{try{const blob=await canvasBlob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`homework-note-${$('#date').value||'note'}.png`;a.click();URL.revokeObjectURL(url)}catch(e){alert(e.message||e)}};
+// =========================================================
+// TỰ ĐỘNG LƯU DỮ LIỆU PHẦN 1 + PHẦN 2
+// KHÔNG LƯU NOTE ĐÃ TẠO Ở PHẦN 3
+// =========================================================
+const DRAFT_KEY = 'btvnHomeworkRawDraft_v1';
+let draftSaveTimer = null;
+let resetInProgress = false;
+
+function collectDraft(){
+  return {
+    version: 1,
+    savedAt: Date.now(),
+    classStep: {
+      manualClassName: $('#manualClassName').value,
+      manualStudents: $('#manualStudents').value,
+      currentClass,
+      students: [...students]
+    },
+    entryStep: {
+      subject: $('#subject').value,
+      date: $('#date').value,
+      className: $('#className').value,
+      periods: periods.map(p => ({
+        id: p.id,
+        name: p.name,
+        values: {...p.values}
+      })),
+      notes: {...notes},
+      noteFlags: Object.fromEntries(
+        Object.entries(noteFlags).map(([name, flags]) => [name, [...flags]])
+      ),
+      nextPeriodId
+    }
+  };
+}
+
+function saveDraft(){
+  if(resetInProgress) return;
+  try{
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(collectDraft()));
+  }catch(err){
+    console.warn('Không thể lưu dữ liệu chấm bài:', err);
+  }
+}
+
+function scheduleDraftSave(){
+  if(resetInProgress) return;
+  clearTimeout(draftSaveTimer);
+  draftSaveTimer = setTimeout(saveDraft, 180);
+}
+
+function restoreDraft(){
+  try{
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if(!raw) return;
+
+    const draft = JSON.parse(raw);
+    if(!draft || draft.version !== 1) return;
+
+    const classStep = draft.classStep || {};
+    const entryStep = draft.entryStep || {};
+
+    // Khôi phục dữ liệu đang nhập ở màn hình chọn/tự nhập lớp.
+    $('#manualClassName').value = classStep.manualClassName || '';
+    $('#manualStudents').value = classStep.manualStudents || '';
+
+    // Khôi phục thông tin chung và dữ liệu chấm từng tiết.
+    if(typeof entryStep.subject === 'string') $('#subject').value = entryStep.subject;
+    if(typeof entryStep.date === 'string') $('#date').value = entryStep.date;
+    if(typeof entryStep.className === 'string') $('#className').value = entryStep.className;
+
+    if(Array.isArray(classStep.students) && classStep.students.length &&
+       String(classStep.currentClass || '').trim()){
+      currentClass = String(classStep.currentClass).trim();
+      students = classStep.students.map(x => String(x || '').trim()).filter(Boolean);
+
+      if(Array.isArray(entryStep.periods) && entryStep.periods.length){
+        periods = entryStep.periods.map((p, index) => ({
+          id: Number.isFinite(Number(p.id)) ? Number(p.id) : index + 1,
+          name: String(p.name || `BTVN ${index + 1}`),
+          values: p.values && typeof p.values === 'object' ? {...p.values} : {}
+        }));
+      }else{
+        periods = [{id:1,name:'BTVN 1',values:{}}];
+      }
+
+      // Bảo đảm học sinh mới/thiếu dữ liệu có trạng thái mặc định "Làm đủ".
+      periods.forEach(p => {
+        students.forEach(name => {
+          if(!STATUSES.some(status => status.id === p.values[name])){
+            p.values[name] = 'done';
+          }
+        });
+      });
+
+      notes = entryStep.notes && typeof entryStep.notes === 'object'
+        ? {...entryStep.notes} : {};
+      noteFlags = entryStep.noteFlags && typeof entryStep.noteFlags === 'object'
+        ? Object.fromEntries(Object.entries(entryStep.noteFlags).map(([name, flags]) => [
+            name,
+            Array.isArray(flags) ? flags.map(Number).filter(i => i >= 0 && i < NOTE_OPTIONS.length) : []
+          ]))
+        : {};
+
+      const highestId = Math.max(0, ...periods.map(p => Number(p.id) || 0));
+      nextPeriodId = Math.max(Number(entryStep.nextPeriodId) || 1, highestId + 1);
+
+      // Đã có danh sách lớp hợp lệ: bỏ qua màn hình chọn lớp và vào phần nhập kết quả.
+      $('#classOverlay').style.display = 'none';
+      $('#result').style.display = 'none';
+      render();
+      return;
+    }
+
+    // Chưa từng tải danh sách lớp: vẫn bắt buộc hoàn thành Phần 1.
+    $('#classOverlay').style.display = 'flex';
+    $('#result').style.display = 'none';
+  }catch(err){
+    console.warn('Không thể khôi phục dữ liệu chấm bài:', err);
+  }
+}
+
+// Lưu cả các ô nhập thủ công ở Phần 1 và các ô thông tin ở Phần 2.
+document.addEventListener('input', event => {
+  if(event.target.matches(
+    '#manualClassName, #manualStudents, #subject, #date, #className, [data-period-name], [data-note]'
+  )){
+    if(event.target.matches('[data-period-name]')){
+      const period = periods.find(p => p.id === Number(event.target.dataset.periodName));
+      if(period) period.name = event.target.value;
+    }
+    if(event.target.matches('[data-note]')){
+      notes[event.target.dataset.note] = event.target.value;
+    }
+    scheduleDraftSave();
+  }
+});
+document.addEventListener('change', event => {
+  if(event.target.matches('#manualClassName, #manualStudents, #subject, #date, #className')){
+    scheduleDraftSave();
+  }
+});
+
+// Lưu trước khi tab bị ẩn hoặc trang bị đóng.
+window.addEventListener('pagehide', () => {
+  if(!resetInProgress) saveDraft();
+});
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'hidden' && !resetInProgress) saveDraft();
+});
+
+// Reset toàn bộ dữ liệu Phần 1 + Phần 2, nhưng giữ nguyên cache tài nguyên web.
+$('#resetPage').onclick = () => {
+  if(!confirm('Xóa dữ liệu lớp và kết quả đã nhập, khôi phục trang về trạng thái ban đầu?')) return;
+  resetInProgress = true;
+  clearTimeout(draftSaveTimer);
+  try{ localStorage.removeItem(DRAFT_KEY); }catch(err){
+    console.warn('Không thể xóa dữ liệu đã lưu:', err);
+  }
+  // Không xóa Cache Storage hoặc Service Worker.
+  location.reload();
+};
+
+// Cache offline cho trang và tài nguyên web trên HTTPS/GitHub Pages.
+if('serviceWorker' in navigator && location.protocol === 'https:'){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => {
+      console.warn('Không đăng ký được cache offline:', err);
+    });
+  });
+}
+
 render();
+restoreDraft();
 loadClassList();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
