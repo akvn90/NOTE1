@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Weekly Homework Report</title>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 :root{
   --board:#17251d;--ink:#101a17;--yellow:#fff600;
@@ -18,6 +18,9 @@ body{background:#e8e8e8;padding:14px}
 .toolbar button:hover{filter:brightness(1.12)}
 .toolbar .save{background:#176b43}
 .toolbar .image{background:#8a5700}
+.toolbar .school-picker{display:flex;align-items:center;gap:7px;background:#17251d;color:#fff;padding:6px 10px;border-radius:6px;font-size:14px;font-weight:700}
+.toolbar .school-picker select{max-width:220px;border:0;border-radius:4px;padding:7px 9px;font:inherit;color:#17251d;background:#fff;cursor:pointer}
+@media(max-width:520px){.toolbar .school-picker{width:100%;justify-content:space-between}.toolbar .school-picker select{flex:1;max-width:none}}
 .hint{font-size:12px;color:#555;margin-left:auto}
 .report{
   width:min(1920px,100%);aspect-ratio:16/9;min-height:620px;margin:0 auto;
@@ -31,8 +34,8 @@ body{background:#e8e8e8;padding:14px}
 .report:after{content:"";position:absolute;inset:2.1%;pointer-events:none;border:2px solid #0c140f;box-shadow:0 0 0 3px #5a351c}
 .board-content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;min-height:0}
 .topline{display:grid;grid-template-columns:16% 1fr 14%;align-items:center;gap:1.4%;min-height:12%}
-.logos{display:flex;align-items:center;gap:8%;min-width:0}
-.logos img{display:block;object-fit:contain;background:#fff;border-radius:7px;padding:3px;max-width:48%;height:auto;max-height:78px}
+.logos{display:flex;align-items:center;gap:8%;min-width:0;background:var(--board);padding:5px 7px;border-radius:7px}
+.logos img{display:block;object-fit:contain;background:transparent;border:0;border-radius:0;padding:0;max-width:48%;height:auto;max-height:78px}
 .title{font-family:Arial,Helvetica,sans-serif;text-align:center;color:#e4e8eb;font-size:clamp(25px,3.55vw,68px);font-weight:800;letter-spacing:1px;white-space:nowrap;text-shadow:2px 3px 0 #ffffff,-2px -2px 0 #ffffff,2px -2px 0 #ffffff,-2px 2px 0 #ffffff,4px 5px 2px #ffffff}
 .grade{justify-self:end;align-self:start;color:var(--yellow);font-size:clamp(18px,2vw,38px);font-weight:900;text-align:right;white-space:nowrap}
 .weekline{text-align:center;color:#fff;font-weight:900;font-size:clamp(20px,2.8vw,52px);margin:.5% 0 2.2%;line-height:1.1}
@@ -317,7 +320,15 @@ body{background:#e8e8e8;padding:14px}
 </head>
 <body>
 <div class="toolbar">
-  <button class="save" onclick="saveContent()">Lưu nội dung</button>
+  <label class="school-picker" for="schoolSelect">Trường:
+    <select id="schoolSelect" onchange="changeSchool(this.value)">
+      <option value="1">Nam Từ Liêm số 1</option>
+      <option value="2">Sài Đồng số 2</option>
+      <option value="3">Bắc Từ Liêm số 3</option>
+      <option value="4">Hoàng Mai số 4</option>
+      <option value="5">Chu Văn An số 5</option>
+    </select>
+  </label>
   <button onclick="window.print()">In</button>
   <button class="image" onclick="saveImage()">Lưu thành ảnh</button>
   <button onclick="copyImage()">Copy ảnh vào Clipboard</button>
@@ -329,8 +340,8 @@ body{background:#e8e8e8;padding:14px}
   <div class="board-content">
     <header class="topline">
       <div class="logos">
-        <img src="assets/school-logo.png" alt="School logo">
-        <img src="assets/cambridge-logo.png" alt="Cambridge International Education">
+        <img id="schoolLogo" src="assets/school-logo-1.png" alt="School logo">
+        <img id="cambridgeLogo" src="assets/cambridge-logo-1.png" alt="Cambridge International Education">
       </div>
       <div class="title" contenteditable="true">Weekly Homework Report</div>
       <div class="grade">Grade <span contenteditable="true" id="grade">5</span></div>
@@ -423,13 +434,43 @@ body{background:#e8e8e8;padding:14px}
 </main>
 <script>
 const report=document.getElementById('report');
-const KEY='ntlWeeklyHomeworkReport_v1';
-function saveContent(){
-  localStorage.setItem(KEY,report.innerHTML);
-  alert('Đã lưu nội dung trên trình duyệt này.');
+const KEY='ntlWeeklyHomeworkReport_v2';
+const LEGACY_KEY='ntlWeeklyHomeworkReport_v1';
+const schoolSelect=document.getElementById('schoolSelect');
+let draftSaveTimer=null;
+
+function changeSchool(value, shouldSave=true){
+  const number=String(value || '1');
+  document.getElementById('schoolLogo').src=`assets/school-logo-${number}.png`;
+  document.getElementById('cambridgeLogo').src=`assets/cambridge-logo-${number}.png`;
+  schoolSelect.value=number;
+  if(shouldSave) scheduleDraftSave();
 }
+function saveDraft(){
+  if(isResettingDraft) return;
+  const data={html:report.innerHTML,school:schoolSelect.value || '1'};
+  try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){console.warn('Không thể lưu nội dung:',e);}
+}
+function scheduleDraftSave(){
+  clearTimeout(draftSaveTimer);
+  draftSaveTimer=setTimeout(saveDraft,250);
+}
+let isResettingDraft=false;
+
 function resetContent(){
-  if(confirm('Khôi phục nội dung mẫu ban đầu?')) location.reload();
+  if(!confirm('Khôi phục mẫu ban đầu? Toàn bộ nội dung nhập đã tự động lưu của trang này sẽ bị xóa.')) return;
+
+  // Chặn mọi cơ chế autosave trong lúc reset, đặc biệt pagehide
+  // có thể chạy ngay trước khi trình duyệt tải lại trang.
+  isResettingDraft=true;
+  clearTimeout(draftSaveTimer);
+
+  // Xóa dữ liệu nhập của trang hiện tại, bao gồm khóa của phiên bản cũ.
+  localStorage.removeItem(KEY);
+  localStorage.removeItem(LEGACY_KEY);
+
+  // Tải lại HTML gốc; cache tài nguyên web vẫn được giữ nguyên.
+  location.reload();
 }
 async function makeCanvas(){
   if(typeof html2canvas==='undefined') throw new Error('Không tải được html2canvas');
@@ -454,8 +495,43 @@ async function copyImage(){
   }catch(e){alert('Không copy được ảnh: '+e.message)}
 }
 window.addEventListener('DOMContentLoaded',()=>{
-  const saved=localStorage.getItem(KEY);
-  if(saved){try{report.innerHTML=saved}catch(e){}}
+  // Khôi phục bản nháp mới; hỗ trợ đọc cả dữ liệu được lưu bởi phiên bản cũ.
+  let saved=localStorage.getItem(KEY);
+  if(saved){
+    try{
+      const data=JSON.parse(saved);
+      if(data && typeof data.html==='string'){
+        report.innerHTML=data.html;
+        changeSchool(data.school || '1',false);
+      }else{
+        report.innerHTML=saved;
+        changeSchool('1',false);
+      }
+    }catch(e){
+      // Dữ liệu cũ của v1 được lưu trực tiếp dưới dạng HTML.
+      if(saved.trim().startsWith('<')){report.innerHTML=saved;changeSchool('1',false);}
+    }
+  }else{
+    const legacy=localStorage.getItem(LEGACY_KEY);
+    if(legacy){
+      try{report.innerHTML=legacy;}catch(e){}
+      changeSchool('1',false);
+      saveDraft();
+    }else{
+      changeSchool('1',false);
+    }
+  }
+
+  // Tự động lưu mọi thao tác nhập/chỉnh sửa trong các vùng contenteditable.
+  report.addEventListener('input',scheduleDraftSave);
+  report.addEventListener('blur',scheduleDraftSave,true);
+  window.addEventListener('pagehide',saveDraft);
+  document.addEventListener('visibilitychange',()=>{if(!isResettingDraft && document.visibilityState==='hidden') saveDraft();});
+
+  // Service Worker dùng chung với các trang trong thư mục NOTE1.
+  if('serviceWorker' in navigator && location.protocol==='https:'){
+    navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Không đăng ký được Service Worker:',err));
+  }
 });
 </script>
 </body>
