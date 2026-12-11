@@ -8,7 +8,12 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
 .wrap{max-width:1500px;margin:0 auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}.top h1{font-size:25px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 2px 8px #17203308}
-.data-entry-heading{font-size:17px;margin:0 0 12px}.settings{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:stretch}.settings>.field{padding:11px 12px;border-radius:9px;border:1px solid #d8e1eb;background:#f1f6fb;min-width:0}.settings>.field:nth-child(2){background:#fdf7e8;border-color:#eee0bd}.settings>.field:nth-child(3){background:#eff7ed;border-color:#d7e8d2}.settings>.actions{align-items:center;padding:8px;background:#f3f4f6;border-radius:9px}.field label{display:block;font-size:12px;font-weight:700;color:#526174;margin-bottom:5px}.field input{width:100%;height:39px;border:1px solid #cbd5e1;border-radius:8px;padding:0 10px;font:inherit;background:#fff}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;font-size:14px}.primary{background:#1769aa;color:white}.secondary{background:#e8eef5;color:#233247}.danger{background:#fee2e2;color:#991b1b}.btn:disabled{opacity:.5;cursor:not-allowed}
+.data-entry-heading{font-size:17px;margin:0 0 12px}.settings{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:stretch}.settings>.field{padding:11px 12px;border-radius:9px;border:1px solid #d8e1eb;background:#f1f6fb;min-width:0}.settings>.field:nth-child(2){background:#fdf7e8;border-color:#eee0bd}.settings>.field:nth-child(3){background:#eff7ed;border-color:#d7e8d2}.settings>.actions{align-items:center;padding:8px;background:#f3f4f6;border-radius:9px}.field label{display:block;font-size:12px;font-weight:700;color:#526174;margin-bottom:5px}.field input{width:100%;height:39px;border:1px solid #cbd5e1;border-radius:8px;padding:0 10px;font:inherit;background:#fff}
+.date-parts{display:grid;grid-template-columns:.8fr .8fr 1.3fr;gap:7px}
+.date-parts>div{min-width:0}
+.date-parts>div>label{font-size:11px;margin-bottom:4px}
+.date-parts input{padding:0 7px;min-width:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;font-size:14px}.primary{background:#1769aa;color:white}.secondary{background:#e8eef5;color:#233247}.danger{background:#fee2e2;color:#991b1b}.btn:disabled{opacity:.5;cursor:not-allowed}
 .legend{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.legend-item,.status-btn{border:0;border-radius:7px;padding:5px 9px;font:inherit;white-space:nowrap}.legend-item{font-size:13px}.status-btn{cursor:pointer;font-size:12px;opacity:.52;outline:1px solid transparent;transition:.12s}.status-btn.selected{opacity:1;outline:2px solid #25364a;outline-offset:1px;font-weight:700}.s-done{background:var(--green);color:#087443}.s-short{background:var(--orange);color:#171717}.s-missing{background:var(--red);color:#fff}.s-book{background:var(--peach);color:#87420f}.s-absent{background:var(--gray);color:#333}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.section-head h2{font-size:17px;margin:0}.period-tools{display:flex;gap:8px;flex-wrap:wrap}.periods{display:flex;flex-direction:column;gap:13px}.period-card{border:1px solid var(--line);border-radius:10px;overflow:hidden}.period-title{display:flex;align-items:center;gap:10px;background:#f7f9fc;padding:9px 12px;border-bottom:1px solid var(--line)}.period-title input{border:1px solid #cbd5e1;border-radius:6px;padding:6px 8px;font:inherit;font-weight:700;max-width:230px}.period-title small{color:var(--muted)}.period-title .remove{margin-left:auto}
 .student-row,.student-header{display:grid;grid-template-columns:34px minmax(150px,190px) minmax(390px,1fr) minmax(620px,1.4fr);gap:0;align-items:stretch}.student-header{border-bottom:1px solid #cbd5e1;background:#f8fafc}.student-header>div{padding:7px 9px;font-size:12px;font-weight:700;text-align:center;border-right:1px solid #d5dde6}.student-header>div:nth-child(1),.student-header>div:nth-child(2){background:#e8f2fb}.student-header>div:nth-child(3){background:#eaf5e6}.student-header>div:nth-child(4){background:#fff5df;border-right:0}.student-row{border-bottom:1px solid #111;min-height:44px}.student-row:last-child{border-bottom:1px solid #111}.student-row>span,.student-row>.choices,.student-row>.note-controls{display:flex;align-items:center;padding:5px 9px;border-right:1px solid #e0e6ed;min-width:0}.student-row> .num,.student-row> .student-name{background:#f1f7fc}.student-row>.choices{background:#f2f8ef}.student-row>.note-controls{background:#fffaf0;border-right:0}.num{text-align:center;justify-content:center;color:#64748b}.student-name{font-weight:600}.choices{display:flex;gap:7px;flex-wrap:nowrap;align-items:center}.status-btn{padding:5px 8px;font-size:12px}.note-controls{grid-column:4;min-width:0;display:flex;align-items:center;gap:7px;min-height:38px}.note-options{display:grid;grid-template-columns:repeat(3,max-content);grid-template-rows:repeat(2,minmax(17px,auto));align-content:center;align-items:center;gap:3px 4px;min-width:0;flex:1}.note-option-btn{min-width:0;border:0;border-radius:5px;padding:3px 5px;font:9px/1.1 Arial,Helvetica,sans-serif;white-space:nowrap;cursor:pointer;opacity:.58;outline:1px solid transparent;transition:.12s}.note-option-btn.selected{opacity:1;outline:2px solid #25364a;outline-offset:1px;font-weight:700}.note-option-btn:nth-child(1){background:#ffc9a8;color:#87420f}.note-option-btn:nth-child(2){background:#d5e8f7;color:#164e78}.note-option-btn:nth-child(3){background:#ffe59b;color:#624900}.note-option-btn:nth-child(4){background:#d5edc5;color:#087443}.note-option-btn:nth-child(5){background:#eadcf8;color:#59358a}.note-input{flex:0 0 112px;width:112px;min-width:0;height:25px;border:1px solid #e2e8f0;border-radius:6px;padding:4px 6px;font:11px Arial;margin:0;background:#fff;color:#111}.note-label{display:none}.hint{color:var(--muted);font-size:12px;margin-top:10px}
@@ -171,6 +176,9 @@ body *::placeholder{color:#000 !important;opacity:1 !important}
 .class-close{
     color: #ffffff !important;
 } 
+.note-luuy{
+	color: #C22608 !important;
+}
 </style></head>
 <body>
 <div class="class-overlay" id="classOverlay">
@@ -217,7 +225,14 @@ body *::placeholder{color:#000 !important;opacity:1 !important}
  <h2 class="data-entry-heading">Thông tin note</h2>
  <div class="settings">
   <div class="field"><label for="subject">Môn / lớp</label><input id="subject" value="ESL" placeholder="Ví dụ: ESL"></div>
-  <div class="field"><label for="date">Ngày</label><input id="date" type="date"></div>
+  <div class="field date-field">
+    <label>Ngày</label>
+    <div class="date-parts">
+     <div><label for="dateDay">Ngày</label><input id="dateDay" type="number" min="1" max="31" inputmode="numeric" placeholder="DD"></div>
+     <div><label for="dateMonth">Tháng</label><input id="dateMonth" type="number" min="1" max="12" inputmode="numeric" placeholder="MM"></div>
+     <div><label for="dateYear">Năm</label><input id="dateYear" type="number" min="1900" max="9999" inputmode="numeric" placeholder="YYYY"></div>
+    </div>
+   </div>
   <div class="field"><label for="className">Tiêu đề phụ (không bắt buộc)</label><input id="className" placeholder="Ví dụ: Grade 5"></div>
   <div class="actions"><button class="btn secondary" id="addPeriod">+ Thêm tiết</button></div>
  </div>
@@ -225,12 +240,19 @@ body *::placeholder{color:#000 !important;opacity:1 !important}
 </section>
 <section class="panel no-print">
  <div class="section-head"><h2>Nhập kết quả từng tiết</h2><div class="period-tools"><span class="hint">Chạm/click vào một trạng thái để chọn.</span></div></div>
+ <div>
+	<h4 class="note-luuy" style="font-size:14px; line-height:1.5; margin:0 0 16px;">Danh sách học sinh, dữ liệu nhập và chọn ở đây sẽ được lưu cache trên trình duyệt web ở máy của bạn. Thoát ra vào lại chính trình duyệt cũ sẽ không bị mất thông tin đang làm dở, trừ khi trình duyệt có setting tự động xóa cache. Muốn xóa dữ liệu đang làm thì ấn vào nút "Khôi phục mẫu - Reset". Không có thông tin nào được lưu trên máy chủ, mọi thứ chỉ lưu trên máy của bạn. Mất tự chịu."</h4>
+ </div>
  <div id="periods" class="periods"></div>
  <div class="hint">Ghi chú được nhập một lần cho mỗi học sinh và hiển thị ở cột “Ghi Chú” của bảng tổng hợp.</div>
  <div class="actions" style="margin-top:16px"><button class="btn primary" id="generate">Tạo note</button><button class="btn secondary" id="reset">Đặt lại về “Làm đủ”</button><button class="btn secondary" id="addStudent">+ Thêm học sinh</button></div>
 </section>
 <section class="panel" id="result">
- <div class="preview-toolbar no-print"><h2>Bản note đã tạo</h2><div class="actions"><button class="btn primary" id="copyImage">Copy ảnh vào clipboard</button><button class="btn secondary" id="downloadImage">Tải ảnh PNG</button><button class="btn secondary" onclick="window.print()">In note</button></div></div>
+ <div class="preview-toolbar no-print">
+	<h2>Bản note đã tạo</h2>
+	<div class="actions"><button class="btn primary" id="copyImage">Copy ảnh vào clipboard</button><button class="btn secondary" id="downloadImage">Tải ảnh PNG</button><button class="btn secondary" onclick="window.print()">In note</button></div>
+	<h4 class="note-luuy" style="font-size:14px; line-height:1.5; margin:0 0 16px;">Bạn có thể click chuột và chỉnh sửa nội dung trực tiếp ở bảng Note dưới đây. Nhưng dữ liệu chỉnh tại chỗ này sẽ không được lưu để dùng lại các lần sau. (Vẫn có thể dùng để copy/tải ảnh được trong lần này). Chỉ dữ liệu làm ở phần bảng dữ liệu thô phía trên mới được lưu để dùng lại nhiều lần.</h4>
+</div>
  <div class="table-scroll" id="captureArea"></div><div class="footer-note no-print">Nếu trình duyệt không cho phép ghi ảnh vào clipboard, hãy dùng nút “Tải ảnh PNG”.</div>
 </section>
 </main>
@@ -246,8 +268,35 @@ let classes=[],currentClass='',students=[];
 let periods=[{id:1,name:'BTVN 9.1',values:{}}],notes={},noteFlags={},nextPeriodId=2;
 const NOTE_OPTIONS=['Quên mang sách học','Quên mang vở ghi','Thỉnh thoảng làm việc riêng trong giờ','Chưa chủ động ghi chép bài','Còn nói chuyện trong giờ'];
 const $=s=>document.querySelector(s);
-function dateISO(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-$('#date').value=dateISO();
+function setDateParts(day,month,year){
+  $('#dateDay').value=day??'';
+  $('#dateMonth').value=month??'';
+  $('#dateYear').value=year??'';
+}
+function getDateParts(){
+  return {
+    day:String($('#dateDay').value||'').trim(),
+    month:String($('#dateMonth').value||'').trim(),
+    year:String($('#dateYear').value||'').trim()
+  };
+}
+function getDateISO(){
+  const p=getDateParts();
+  if(!p.day||!p.month||!p.year)return '';
+  return `${p.year}-${String(p.month).padStart(2,'0')}-${String(p.day).padStart(2,'0')}`;
+}
+function setDateFromISO(value){
+  const match=String(value||'').match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})$/);
+  if(match)setDateParts(match[3],match[2],match[1]);
+}
+function validDateParts(){
+  const p=getDateParts(),d=Number(p.day),m=Number(p.month),y=Number(p.year);
+  if(!p.day||!p.month||!p.year||!Number.isInteger(d)||!Number.isInteger(m)||!Number.isInteger(y))return false;
+  const date=new Date(y,m-1,d);
+  return y>=1900&&y<=9999&&m>=1&&m<=12&&d>=1&&date.getFullYear()===y&&date.getMonth()===m-1&&date.getDate()===d;
+}
+const today=new Date();
+setDateParts(today.getDate(),today.getMonth()+1,today.getFullYear());
 $('#legend').innerHTML=STATUSES.map(s=>`<span class="legend-item ${s.cls}">${s.label}</span>`).join('');
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){
@@ -326,16 +375,23 @@ function confirmAddStudent(){
 $('#confirmAddStudent').onclick=confirmAddStudent;
 $('#newStudentName').addEventListener('keydown',e=>{if(e.key==='Enter')confirmAddStudent()});
 function buildTable(){
- const subject=esc($('#subject').value||'');const dateRaw=$('#date').value;let dateText='';if(dateRaw){const [y,m,d]=dateRaw.split('-');dateText=`${Number(d)}-${Number(m)}-${y}`}
+ const subject=esc($('#subject').value||'');
+  if(!validDateParts()){
+    alert('Vui lòng nhập ngày, tháng, năm hợp lệ.');
+    $('#dateDay').focus();
+    return;
+  }
+  const dateParts=getDateParts();
+  const dateText=`Ngày ${Number(dateParts.day)} tháng ${Number(dateParts.month)} năm ${dateParts.year}`;
  const classLabel=esc(currentClass||'');
- let html=`<table class="note-table"><thead><tr><th class="head-student" rowspan="3" contenteditable="true" spellcheck="false">TT</th><th class="head-student" rowspan="3" contenteditable="true" spellcheck="false">Học Sinh</th><th colspan="${periods.length+1}" class="subject" contenteditable="true" spellcheck="false">${subject}${classLabel?` · ${classLabel}`:''}</th></tr><tr><th colspan="${periods.length+1}" class="date" contenteditable="true" spellcheck="false">${dateText}</th></tr><tr>${periods.map(p=>`<th class="period-head" contenteditable="true" spellcheck="false">${esc(p.name)}</th>`).join('')}<th contenteditable="true" spellcheck="false">Ghi Chú</th></tr></thead><tbody>`;
+ let html=`<table class="note-table"><thead><tr><th class="head-student" rowspan="3" contenteditable="true" spellcheck="false">TT</th><th class="head-student" rowspan="3" contenteditable="true" spellcheck="false">Học Sinh</th><th colspan="${periods.length+1}" class="subject" contenteditable="true" spellcheck="false">${subject}</th></tr><tr><th colspan="${periods.length+1}" class="date" contenteditable="true" spellcheck="false">${dateText}</th></tr><tr>${periods.map(p=>`<th class="period-head" contenteditable="true" spellcheck="false">${esc(p.name)}</th>`).join('')}<th contenteditable="true" spellcheck="false">Ghi Chú</th></tr></thead><tbody>`;
  students.forEach((name,i)=>{const studentKey=String(i);html+=`<tr><td class="num-cell" contenteditable="true" spellcheck="false">${i+1}</td><td class="name-cell" contenteditable="true" spellcheck="false">${esc(name)}</td>`;periods.forEach(p=>{const s=STATUSES.find(x=>x.id===p.values[studentKey]);html+=`<td class="status-cell" contenteditable="true" spellcheck="false">${s?`<span class="pill ${s.cls}">${s.label}</span>`:''}</td>`});const selectedNotes=(noteFlags[studentKey]||[]).slice().sort((a,b)=>a-b).map(j=>NOTE_OPTIONS[j]);const extra=(notes[studentKey]||'').trim();const combined=[...selectedNotes,extra].filter(Boolean).join(', ');html+=`<td class="note-cell" contenteditable="true" spellcheck="false">${esc(combined)}</td></tr>`});
  html+='</tbody></table>';$('#captureArea').innerHTML=html;$('#result').style.display='block';$('#result').scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('#generate').onclick=buildTable;
 async function canvasBlob(){if(!window.html2canvas)throw Error('Thư viện tạo ảnh chưa tải xong. Kiểm tra kết nối Internet rồi thử lại.');const el=$('#captureArea');const canvas=await html2canvas(el,{backgroundColor:'#ffffff',scale:2,useCORS:true});return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))}
 $('#copyImage').onclick=async()=>{try{const blob=await canvasBlob();if(!navigator.clipboard||!window.ClipboardItem)throw Error('Trình duyệt không hỗ trợ copy ảnh.');await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);alert('Đã copy ảnh note vào clipboard.')}catch(e){alert(`${e.message||e}\nBạn có thể dùng nút Tải ảnh PNG.`)}};
-$('#downloadImage').onclick=async()=>{try{const blob=await canvasBlob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`homework-note-${$('#date').value||'note'}.png`;a.click();URL.revokeObjectURL(url)}catch(e){alert(e.message||e)}};
+$('#downloadImage').onclick=async()=>{try{const blob=await canvasBlob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`homework-note-${getDateISO()||'note'}.png`;a.click();URL.revokeObjectURL(url)}catch(e){alert(e.message||e)}};
 // =========================================================
 // TỰ ĐỘNG LƯU DỮ LIỆU PHẦN 1 + PHẦN 2
 // KHÔNG LƯU NOTE ĐÃ TẠO Ở PHẦN 3
@@ -356,7 +412,8 @@ function collectDraft(){
     },
     entryStep: {
       subject: $('#subject').value,
-      date: $('#date').value,
+      date: getDateISO(),
+       dateParts: getDateParts(),
       className: $('#className').value,
       periods: periods.map(p => ({
         id: p.id,
@@ -404,7 +461,11 @@ function restoreDraft(){
 
     // Khôi phục thông tin chung và dữ liệu chấm từng tiết.
     if(typeof entryStep.subject === 'string') $('#subject').value = entryStep.subject;
-    if(typeof entryStep.date === 'string') $('#date').value = entryStep.date;
+    if(entryStep.dateParts && typeof entryStep.dateParts === 'object'){
+       setDateParts(entryStep.dateParts.day,entryStep.dateParts.month,entryStep.dateParts.year);
+     }else if(typeof entryStep.date === 'string'){
+       setDateFromISO(entryStep.date);
+     }
     if(typeof entryStep.className === 'string') $('#className').value = entryStep.className;
 
     if(Array.isArray(classStep.students) && classStep.students.length &&
@@ -474,7 +535,7 @@ function restoreDraft(){
 // Lưu cả các ô nhập thủ công ở Phần 1 và các ô thông tin ở Phần 2.
 document.addEventListener('input', event => {
   if(event.target.matches(
-    '#manualClassName, #manualStudents, #subject, #date, #className, [data-period-name], [data-note]'
+    '#manualClassName, #manualStudents, #subject, #dateDay, #dateMonth, #dateYear, #className, [data-period-name], [data-note]'
   )){
     if(event.target.matches('[data-period-name]')){
       const period = periods.find(p => p.id === Number(event.target.dataset.periodName));
@@ -487,7 +548,7 @@ document.addEventListener('input', event => {
   }
 });
 document.addEventListener('change', event => {
-  if(event.target.matches('#manualClassName, #manualStudents, #subject, #date, #className')){
+  if(event.target.matches('#manualClassName, #manualStudents, #subject, #dateDay, #dateMonth, #dateYear, #className')){
     scheduleDraftSave();
   }
 });
