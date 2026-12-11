@@ -20,6 +20,15 @@
 /* Class picker: two-column layout matching the requested mock-up */
 .class-overlay{position:fixed;inset:0;background:#17203399;display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000}
 .class-dialog{width:min(920px,100%);max-height:92vh;overflow-y:auto;background:#fff;border:1px solid #d8e1eb;border-radius:14px;padding:24px 26px;box-shadow:0 18px 60px #0003}
+.class-close{
+ position:absolute;top:10px;right:12px;width:34px;height:34px;
+ border:0;border-radius:8px;background:#FF2403;color:#172033;
+ font:26px/1 Arial,Helvetica,sans-serif;cursor:pointer;
+ display:none;align-items:center;justify-content:center;
+}
+.class-close:hover{background:#d5e8f7}
+.class-dialog{position:relative}
+
 .class-dialog-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(220px,.95fr);column-gap:48px;align-items:start}
 .class-pane{min-width:0}
 .class-intro h2{font-size:22px;line-height:1.25;margin:0 0 12px;color:var(--ink)}
@@ -156,19 +165,29 @@ body *::placeholder{color:#000 !important;opacity:1 !important}
  font-size:13px;
  font-weight:700;
 }
-
+.class-intro h4 {
+    color: #C22608 !important;
+}
+.class-close{
+    color: #ffffff !important;
+} 
 </style></head>
 <body>
 <div class="class-overlay" id="classOverlay">
  <div class="class-dialog">
+  <button type="button" class="class-close" id="closeClassOverlay" aria-label="Đóng cửa sổ chọn lớp" title="Đóng">×</button>
   <div class="class-dialog-grid">
    <section class="class-pane manual">
     <div class="class-intro">
      <h2>Chọn hoặc nhập danh sách lớp</h2>
+		<h4 style="font-color:#C22608; font-size:14px; line-height:1.5; margin:0 0 16px;">
+		  Lưu ý: Ấn OK hoặc chọn lớp có sẵn sẽ tải lại và reset các lựa chọn chấm bài đang làm dở. Nếu không muốn mất dữ liệu cũ, hãy ấn dấu X để thoát. <br/>
+		  Lần đầu bạn tải trang này sẽ không có dấu X, hãy nhập danh sách lớp hoặc chọn 1 lớp có sẵn để bắt đầu.
+		</h4>
      <p>Bạn có thể tự nhập lớp mới ở bên trái hoặc chọn một lớp có sẵn ở bên phải.</p>
     </div>
     <div class="manual-heading">
-     <h3>Nhập danh sách lớp</h3>
+     <h3>Nhập danh sách lớp</h3><br/>
      <button class="btn primary" id="loadManualClass">OK – Tải danh sách</button>
     </div>
     <div class="field">
@@ -234,20 +253,20 @@ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function render(){
  $('#studentCount').textContent=students.length?`${students.length} học sinh · ${periods.length} tiết`:'';
  $('#currentClass').textContent=currentClass||'Chưa chọn lớp';
- $('#periods').innerHTML=periods.map(p=>`<article class="period-card" data-period="${p.id}"><div class="period-title"><strong>Tiết</strong><input aria-label="Tên tiết" value="${esc(p.name)}" data-period-name="${p.id}"><small>${students.length} học sinh</small><span class="bulk-label">Chọn tất cả:</span><div class="bulk-statuses" aria-label="Chọn trạng thái cho toàn bộ học sinh">${STATUSES.map(s=>`<button type="button" class="bulk-status-btn ${s.cls}" data-set-all="${p.id}" data-status="${s.id}" title="Đặt tất cả học sinh thành: ${s.label}">${s.label}</button>`).join('')}</div><button class="btn danger remove" data-remove-period="${p.id}" ${periods.length===1?'disabled':''}>Xóa tiết</button></div><div class="student-header"><div>TT</div><div>Học sinh</div><div>Chấm bài tập về nhà</div><div>Ghi chú</div></div>${students.map((name,i)=>{const chosen=p.values[name]||'done';return `<div class="student-row"><span class="num">${i+1}</span><span class="student-name">${esc(name)}</span><div class="choices">${STATUSES.map(s=>`<button type="button" class="status-btn ${s.cls} ${chosen===s.id?'selected':''}" data-p="${p.id}" data-student="${esc(name)}" data-status="${s.id}" aria-pressed="${chosen===s.id}">${s.label}</button>`).join('')}</div>${p.id===periods[0].id?`<div class="note-controls"><div class="note-options">${NOTE_OPTIONS.map((label,j)=>`<button type="button" class="note-option-btn ${((noteFlags[name]||[]).includes(j))?'selected':''}" data-note-toggle="${esc(name)}" data-note-index="${j}" aria-pressed="${((noteFlags[name]||[]).includes(j))?'true':'false'}" title="${label}">${label}</button>`).join('')}</div><input class="note-input" data-note="${esc(name)}" value="${esc(notes[name]||'')}" placeholder="Ghi thêm..." aria-label="Ghi chú bổ sung cho ${esc(name)}"></div>`:''}</div>`}).join('')}</article>`).join('');
+ $('#periods').innerHTML=periods.map(p=>`<article class="period-card" data-period="${p.id}"><div class="period-title"><strong>Tiết</strong><input aria-label="Tên tiết" value="${esc(p.name)}" data-period-name="${p.id}"><small>${students.length} học sinh</small><span class="bulk-label">Chọn tất cả:</span><div class="bulk-statuses" aria-label="Chọn trạng thái cho toàn bộ học sinh">${STATUSES.map(s=>`<button type="button" class="bulk-status-btn ${s.cls}" data-set-all="${p.id}" data-status="${s.id}" title="Đặt tất cả học sinh thành: ${s.label}">${s.label}</button>`).join('')}</div><button class="btn danger remove" data-remove-period="${p.id}" ${periods.length===1?'disabled':''}>Xóa tiết</button></div><div class="student-header"><div>TT</div><div>Học sinh</div><div>Chấm bài tập về nhà</div><div>Ghi chú</div></div>${students.map((name,i)=>{const studentKey=String(i);const chosen=p.values[studentKey]||'done';return `<div class="student-row"><span class="num">${i+1}</span><span class="student-name">${esc(name)}</span><div class="choices">${STATUSES.map(s=>`<button type="button" class="status-btn ${s.cls} ${chosen===s.id?'selected':''}" data-p="${p.id}" data-student="${i}" data-status="${s.id}" aria-pressed="${chosen===s.id}">${s.label}</button>`).join('')}</div>${p.id===periods[0].id?`<div class="note-controls"><div class="note-options">${NOTE_OPTIONS.map((label,j)=>`<button type="button" class="note-option-btn ${((noteFlags[studentKey]||[]).includes(j))?'selected':''}" data-note-toggle="${i}" data-note-index="${j}" aria-pressed="${((noteFlags[studentKey]||[]).includes(j))?'true':'false'}" title="${label}">${label}</button>`).join('')}</div><input class="note-input" data-note="${i}" value="${esc(notes[studentKey]||'')}" placeholder="Ghi thêm..." aria-label="Ghi chú bổ sung cho ${esc(name)}"></div>`:''}</div>`}).join('')}</article>`).join('');
 }
-$('#periods').addEventListener('click',e=>{const n=e.target.closest('[data-note-toggle]');if(n){const name=n.dataset.noteToggle,index=Number(n.dataset.noteIndex);const selected=noteFlags[name]||(noteFlags[name]=[]);if(selected.includes(index))noteFlags[name]=selected.filter(x=>x!==index);else selected.push(index);render();scheduleDraftSave();return}const all=e.target.closest('[data-set-all]');if(all){const p=periods.find(x=>x.id===Number(all.dataset.setAll));if(!p)return;students.forEach(name=>{p.values[name]=all.dataset.status});render();scheduleDraftSave();return}const b=e.target.closest('[data-status]');if(b){const p=periods.find(x=>x.id===Number(b.dataset.p));if(!p)return;p.values[b.dataset.student]=b.dataset.status;render();scheduleDraftSave();return}const r=e.target.closest('[data-remove-period]');if(r){periods=periods.filter(p=>p.id!==Number(r.dataset.removePeriod));render();scheduleDraftSave()}});
+$('#periods').addEventListener('click',e=>{const n=e.target.closest('[data-note-toggle]');if(n){const studentKey=n.dataset.noteToggle,noteIndex=Number(n.dataset.noteIndex);const selected=noteFlags[studentKey]||(noteFlags[studentKey]=[]);if(selected.includes(noteIndex))noteFlags[studentKey]=selected.filter(x=>x!==noteIndex);else selected.push(noteIndex);render();scheduleDraftSave();return}const all=e.target.closest('[data-set-all]');if(all){const p=periods.find(x=>x.id===Number(all.dataset.setAll));if(!p)return;students.forEach((name,i)=>{p.values[String(i)]=all.dataset.status});render();scheduleDraftSave();return}const b=e.target.closest('[data-status]');if(b){const p=periods.find(x=>x.id===Number(b.dataset.p));if(!p)return;p.values[b.dataset.student]=b.dataset.status;render();scheduleDraftSave();return}const r=e.target.closest('[data-remove-period]');if(r){periods=periods.filter(p=>p.id!==Number(r.dataset.removePeriod));render();scheduleDraftSave()}});
 $('#periods').addEventListener('input',e=>{if(e.target.dataset.periodName){const p=periods.find(x=>x.id===Number(e.target.dataset.periodName));if(p)p.name=e.target.value;scheduleDraftSave()}if(e.target.dataset.note){notes[e.target.dataset.note]=e.target.value;scheduleDraftSave()}});
 
-$('#addPeriod').onclick=()=>{const values={};students.forEach(n=>values[n]='done');periods.push({id:nextPeriodId++,name:`BTVN ${periods.length+1}`,values});render();scheduleDraftSave()};
-$('#reset').onclick=()=>{if(!confirm('Đặt lại toàn bộ trạng thái về “Làm đủ” và xóa ghi chú?'))return;periods.forEach(p=>{p.values={};students.forEach(n=>p.values[n]='done')});notes={};noteFlags={};render();$('#result').style.display='none';scheduleDraftSave()};
+$('#addPeriod').onclick=()=>{const values={};students.forEach((n,i)=>values[String(i)]='done');periods.push({id:nextPeriodId++,name:`BTVN ${periods.length+1}`,values});render();scheduleDraftSave()};
+$('#reset').onclick=()=>{if(!confirm('Đặt lại toàn bộ trạng thái về “Làm đủ” và xóa ghi chú?'))return;periods.forEach(p=>{p.values={};students.forEach((n,i)=>p.values[String(i)]='done')});notes={};noteFlags={};render();$('#result').style.display='none';scheduleDraftSave()};
 function activateClass(className,names){
  const cleanName=String(className||'').trim();
  const cleanNames=names.map(x=>String(x||'').trim()).filter(Boolean);
  if(!cleanName){$('#classError').textContent='Vui lòng nhập tên lớp.';return}
  if(!cleanNames.length){$('#classError').textContent='Vui lòng nhập ít nhất một học sinh.';return}
  currentClass=cleanName;students=cleanNames;
- periods.forEach(p=>{p.values={};students.forEach(n=>p.values[n]='done')});
+ periods.forEach(p=>{p.values={};students.forEach((n,i)=>p.values[String(i)]='done')});
  notes={};noteFlags={};$('#classOverlay').style.display='none';$('#result').style.display='none';$('#classError').textContent='';render();scheduleDraftSave();
 }
 function parseStudentLines(raw){
@@ -284,14 +303,24 @@ $('#loadManualClass').onclick=()=>{
  activateClass(className,names);
 };
 $('#classList').addEventListener('click',e=>{const b=e.target.closest('[data-class-index]');if(!b)return;const selected=classes[Number(b.dataset.classIndex)];if(!selected||!Array.isArray(selected.students)||!selected.students.every(x=>typeof x==='string')){$('#classError').textContent='Dữ liệu học sinh của lớp này không hợp lệ.';return}activateClass(selected.name,selected.students)});
-$('#changeClass').onclick=()=>{$('#classOverlay').style.display='flex';$('#classError').textContent=''};
+$('#changeClass').onclick=()=>{
+  // Chỉ cho phép đóng khi đã có một lớp đang hoạt động.
+  $('#closeClassOverlay').style.display = currentClass && students.length ? 'flex' : 'none';
+  $('#classOverlay').style.display='flex';
+  $('#classError').textContent='';
+};
+$('#closeClassOverlay').onclick=()=>{
+  if(!currentClass || !students.length) return;
+  // Đóng modal mà không thay đổi lớp, trạng thái chấm hay ghi chú.
+  $('#classOverlay').style.display='none';
+  $('#classError').textContent='';
+};
 $('#addStudent').onclick=()=>{if(!students.length){alert('Vui lòng chọn lớp trước.');return}$('#newStudentName').value='';$('#studentAddOverlay').style.display='flex';$('#newStudentName').focus()};
 $('#cancelAddStudent').onclick=()=>{$('#studentAddOverlay').style.display='none'};
 function confirmAddStudent(){
  const name=$('#newStudentName').value.trim();
  if(!name){alert('Vui lòng nhập tên học sinh.');return}
- if(students.some(x=>x.toLocaleLowerCase()===name.toLocaleLowerCase())){alert('Học sinh này đã có trong danh sách.');return}
- students.push(name);periods.forEach(p=>{p.values[name]='done'});notes[name]='';noteFlags[name]=[];
+ const newIndex=students.length;students.push(name);periods.forEach(p=>{p.values[String(newIndex)]='done'});notes[String(newIndex)]='';noteFlags[String(newIndex)]=[];
  $('#studentAddOverlay').style.display='none';$('#result').style.display='none';render();scheduleDraftSave();
 }
 $('#confirmAddStudent').onclick=confirmAddStudent;
@@ -300,7 +329,7 @@ function buildTable(){
  const subject=esc($('#subject').value||'');const dateRaw=$('#date').value;let dateText='';if(dateRaw){const [y,m,d]=dateRaw.split('-');dateText=`${Number(d)}-${Number(m)}-${y}`}
  const classLabel=esc(currentClass||'');
  let html=`<table class="note-table"><thead><tr><th class="head-student" rowspan="3" contenteditable="true" spellcheck="false">TT</th><th class="head-student" rowspan="3" contenteditable="true" spellcheck="false">Học Sinh</th><th colspan="${periods.length+1}" class="subject" contenteditable="true" spellcheck="false">${subject}${classLabel?` · ${classLabel}`:''}</th></tr><tr><th colspan="${periods.length+1}" class="date" contenteditable="true" spellcheck="false">${dateText}</th></tr><tr>${periods.map(p=>`<th class="period-head" contenteditable="true" spellcheck="false">${esc(p.name)}</th>`).join('')}<th contenteditable="true" spellcheck="false">Ghi Chú</th></tr></thead><tbody>`;
- students.forEach((name,i)=>{html+=`<tr><td class="num-cell" contenteditable="true" spellcheck="false">${i+1}</td><td class="name-cell" contenteditable="true" spellcheck="false">${esc(name)}</td>`;periods.forEach(p=>{const s=STATUSES.find(x=>x.id===p.values[name]);html+=`<td class="status-cell" contenteditable="true" spellcheck="false">${s?`<span class="pill ${s.cls}">${s.label}</span>`:''}</td>`});const selectedNotes=(noteFlags[name]||[]).sort((a,b)=>a-b).map(j=>NOTE_OPTIONS[j]);const extra=(notes[name]||'').trim();const combined=[...selectedNotes,extra].filter(Boolean).join(', ');html+=`<td class="note-cell" contenteditable="true" spellcheck="false">${esc(combined)}</td></tr>`});
+ students.forEach((name,i)=>{const studentKey=String(i);html+=`<tr><td class="num-cell" contenteditable="true" spellcheck="false">${i+1}</td><td class="name-cell" contenteditable="true" spellcheck="false">${esc(name)}</td>`;periods.forEach(p=>{const s=STATUSES.find(x=>x.id===p.values[studentKey]);html+=`<td class="status-cell" contenteditable="true" spellcheck="false">${s?`<span class="pill ${s.cls}">${s.label}</span>`:''}</td>`});const selectedNotes=(noteFlags[studentKey]||[]).slice().sort((a,b)=>a-b).map(j=>NOTE_OPTIONS[j]);const extra=(notes[studentKey]||'').trim();const combined=[...selectedNotes,extra].filter(Boolean).join(', ');html+=`<td class="note-cell" contenteditable="true" spellcheck="false">${esc(combined)}</td></tr>`});
  html+='</tbody></table>';$('#captureArea').innerHTML=html;$('#result').style.display='block';$('#result').scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('#generate').onclick=buildTable;
@@ -387,7 +416,15 @@ function restoreDraft(){
         periods = entryStep.periods.map((p, index) => ({
           id: Number.isFinite(Number(p.id)) ? Number(p.id) : index + 1,
           name: String(p.name || `BTVN ${index + 1}`),
-          values: p.values && typeof p.values === 'object' ? {...p.values} : {}
+          values: (() => {
+             const oldValues = p.values && typeof p.values === 'object' ? p.values : {};
+             const migrated = {};
+             students.forEach((studentName, studentIndex) => {
+               const key = String(studentIndex);
+               migrated[key] = oldValues[key] || oldValues[studentName] || 'done';
+             });
+             return migrated;
+           })()
         }));
       }else{
         periods = [{id:1,name:'BTVN 1',values:{}}];
@@ -395,21 +432,26 @@ function restoreDraft(){
 
       // Bảo đảm học sinh mới/thiếu dữ liệu có trạng thái mặc định "Làm đủ".
       periods.forEach(p => {
-        students.forEach(name => {
-          if(!STATUSES.some(status => status.id === p.values[name])){
-            p.values[name] = 'done';
+        students.forEach((name, studentIndex) => {
+          const key = String(studentIndex);
+          if(!STATUSES.some(status => status.id === p.values[key])){
+            p.values[key] = 'done';
           }
         });
       });
 
-      notes = entryStep.notes && typeof entryStep.notes === 'object'
-        ? {...entryStep.notes} : {};
-      noteFlags = entryStep.noteFlags && typeof entryStep.noteFlags === 'object'
-        ? Object.fromEntries(Object.entries(entryStep.noteFlags).map(([name, flags]) => [
-            name,
-            Array.isArray(flags) ? flags.map(Number).filter(i => i >= 0 && i < NOTE_OPTIONS.length) : []
-          ]))
-        : {};
+      const oldNotes = entryStep.notes && typeof entryStep.notes === 'object' ? entryStep.notes : {};
+      const oldNoteFlags = entryStep.noteFlags && typeof entryStep.noteFlags === 'object' ? entryStep.noteFlags : {};
+      notes = {};
+      noteFlags = {};
+      students.forEach((studentName, studentIndex) => {
+        const key = String(studentIndex);
+        notes[key] = oldNotes[key] ?? oldNotes[studentName] ?? '';
+        const flags = oldNoteFlags[key] ?? oldNoteFlags[studentName] ?? [];
+        noteFlags[key] = Array.isArray(flags)
+          ? flags.map(Number).filter(i => i >= 0 && i < NOTE_OPTIONS.length)
+          : [];
+      });
 
       const highestId = Math.max(0, ...periods.map(p => Number(p.id) || 0));
       nextPeriodId = Math.max(Number(entryStep.nextPeriodId) || 1, highestId + 1);
