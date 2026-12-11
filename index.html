@@ -133,7 +133,7 @@ button.generate-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #043b75}
 <button class="primary" onclick="window.open('https://akvn90.github.io/NOTE1/btvn.html', '_blank')">Chấm BTVN</button>
 <button onclick="loadTemplate(1)">Mẫu 1 tiết</button><button onclick="loadTemplate(2)">Mẫu 2 tiết</button><button onclick="addUnit()">+ Thêm tiết</button>
 <button class="action-image" id="saveImageBtn" onclick="saveNoteImage()">Lưu thành ảnh</button><button class="action-copy" id="copyImageBtn" onclick="copyNoteImage()">Copy ảnh vào Clipboard</button>
-<button class="primary" onclick="location.reload()">KHÔI PHỤC MẪU - RESET</button>
+<button class="primary" onclick="resetRawData()">KHÔI PHỤC MẪU - RESET</button>
 </div>
 
 <section class="input-panel" id="inputPanel">
@@ -338,6 +338,154 @@ function changeSchoolHeader(schoolNumber){
  header.alt=schoolNames[number]||'Logo trường';
 }
 syncRawLessonCount(units.children.length);
+
+// =========================================================
+// TỰ ĐỘNG LƯU DỮ LIỆU THÔ (KHÔNG LƯU NOTE ĐÃ TẠO)
+// =========================================================
+const RAW_DRAFT_KEY = 'ntlLessonNoteRawDraft_v1';
+let rawDraftSaveTimer = null;
+
+function collectRawDraft(){
+  const common = {
+    school: document.getElementById('schoolSelect')?.value || '1',
+    subject: document.getElementById('rawSubject')?.value || '',
+    day: document.getElementById('rawDay')?.value || '',
+    dateDay: document.getElementById('rawDateDay')?.value || '',
+    dateMonth: document.getElementById('rawDateMonth')?.value || '',
+    dateYear: document.getElementById('rawDateYear')?.value || ''
+  };
+
+  const lessons = [...document.querySelectorAll('#rawLessons .raw-lesson')].map(card => ({
+    unitNo: card.querySelector('.raw-unit-no')?.value || '',
+    unitTitle: card.querySelector('.raw-unit-title')?.value || '',
+    lessonTitle: card.querySelector('.raw-lesson-title')?.value || '',
+    objectives: card.querySelector('.raw-objectives')?.value || '',
+    content: card.querySelector('.raw-content')?.value || '',
+    vocab: card.querySelector('.raw-vocab')?.value || '',
+    homework: [...card.querySelectorAll('.homework-input-item')].map(item => ({
+      task: item.querySelector('.raw-homework')?.value || '',
+      pages: item.querySelector('.raw-pages')?.value || ''
+    }))
+  }));
+
+  return {version: 1, savedAt: Date.now(), common, lessons};
+}
+
+function saveRawDraft(){
+  try{
+    localStorage.setItem(RAW_DRAFT_KEY, JSON.stringify(collectRawDraft()));
+  }catch(err){
+    console.warn('Không thể lưu dữ liệu nhập:', err);
+  }
+}
+
+function scheduleRawDraftSave(){
+  clearTimeout(rawDraftSaveTimer);
+  rawDraftSaveTimer = setTimeout(saveRawDraft, 150);
+}
+
+function restoreRawDraft(){
+  try{
+    const raw = localStorage.getItem(RAW_DRAFT_KEY);
+    if(!raw) return;
+    const draft = JSON.parse(raw);
+    if(!draft || draft.version !== 1 || !draft.common || !Array.isArray(draft.lessons)) return;
+
+    const common = draft.common;
+    document.getElementById('schoolSelect').value = common.school || '1';
+    changeSchoolHeader(document.getElementById('schoolSelect').value);
+    document.getElementById('rawSubject').value = common.subject || '';
+    document.getElementById('rawDay').value = common.day || '';
+    document.getElementById('rawDateDay').value = common.dateDay || '';
+    document.getElementById('rawDateMonth').value = common.dateMonth || '';
+    document.getElementById('rawDateYear').value = common.dateYear || '';
+
+    syncRawLessonCount(Math.max(1, draft.lessons.length));
+    draft.lessons.forEach((data, index) => {
+      const card = rawLessons.children[index];
+      if(!card) return;
+      const set = (selector, value) => {
+        const el = card.querySelector(selector);
+        if(el) el.value = value || '';
+      };
+      set('.raw-unit-no', data.unitNo);
+      set('.raw-unit-title', data.unitTitle);
+      set('.raw-lesson-title', data.lessonTitle);
+      set('.raw-objectives', data.objectives);
+      set('.raw-content', data.content);
+      set('.raw-vocab', data.vocab);
+
+      const homeworkWrap = card.querySelector('.homework-inputs');
+      homeworkWrap.innerHTML = '';
+      const homeworkItems = Array.isArray(data.homework) && data.homework.length
+        ? data.homework : [{task:'', pages:''}];
+      homeworkItems.forEach(task => {
+        homeworkWrap.insertAdjacentHTML('beforeend', homeworkInputMarkup());
+        const item = homeworkWrap.lastElementChild;
+        item.querySelector('.raw-homework').value = task.task || '';
+        item.querySelector('.raw-pages').value = task.pages || '';
+      });
+    });
+  }catch(err){
+    console.warn('Không thể khôi phục dữ liệu nhập:', err);
+  }
+}
+
+let rawDraftResetInProgress = false;
+
+function resetRawData(){
+  if(!confirm('Xóa toàn bộ dữ liệu thô đã nhập và khôi phục mẫu ban đầu?')) return;
+
+  // Chặn mọi cơ chế tự lưu trong lúc reset để dữ liệu cũ
+  // không bị ghi ngược trở lại LocalStorage khi trang đang tải lại.
+  rawDraftResetInProgress = true;
+  clearTimeout(rawDraftSaveTimer);
+
+  try{
+    localStorage.removeItem(RAW_DRAFT_KEY);
+  }catch(err){
+    console.warn('Không thể xóa dữ liệu nhập đã lưu:', err);
+  }
+
+  // Chỉ tải lại trang. Không xóa Cache Storage / Service Worker,
+  // vì vậy HTML, JS và hình ảnh đã cache vẫn được giữ nguyên.
+  location.reload();
+}
+
+// Lắng nghe cả input/change để bao gồm ô nhập thường và danh sách tạo động.
+document.getElementById('inputPanel').addEventListener('input', scheduleRawDraftSave);
+document.getElementById('inputPanel').addEventListener('change', scheduleRawDraftSave);
+
+// Ghi lại thay đổi cấu trúc: thêm/xóa tiết, thêm/xóa dòng bài tập, đổi mẫu.
+const rawLessonsObserver = new MutationObserver(scheduleRawDraftSave);
+rawLessonsObserver.observe(rawLessons, {childList:true, subtree:true});
+
+// Khôi phục sau khi các ô nhập động đã được khởi tạo.
+// Việc khôi phục không tạo note; vùng #sheet luôn giữ mẫu mặc định cho tới khi
+// người dùng chủ động nhấn "TẠO NOTE".
+restoreRawDraft();
+
+// Lưu khi chuyển tab/đóng trang để giảm nguy cơ mất dữ liệu khi thoát đột ngột.
+window.addEventListener('pagehide', () => {
+  if(!rawDraftResetInProgress) saveRawDraft();
+});
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'hidden' && !rawDraftResetInProgress){
+    saveRawDraft();
+  }
+});
+
+// Service worker chỉ hoạt động trên HTTPS (ví dụ GitHub Pages), không hoạt động
+// khi mở trực tiếp bằng file://. Worker sẽ cache trang, tài nguyên cùng origin
+// và thư viện html2canvas từ CDN khi trình duyệt tải được chúng.
+if('serviceWorker' in navigator && location.protocol === 'https:'){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => {
+      console.warn('Không đăng ký được cache offline:', err);
+    });
+  });
+}
+
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
 </script>
 </body></html>
