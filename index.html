@@ -62,11 +62,11 @@ button.generate-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #043b75}
 
 .input-panel{width:min(1500px,calc(100% - 28px));margin:18px auto 0;background:#fff;border:1px solid #d5dce5;border-radius:8px;padding:20px 22px;box-shadow:0 3px 14px #14263a12}
 .input-panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:15px}
-.input-panel-head h2{margin:0 0 5px;color:#0759a8;font-size:19px}.input-panel-head p{margin:0;color:#5d6875;font-size:13px}
+.input-panel-head h2{margin:0 0 5px;color:var(--blue);font-size:19px}.input-panel-head p{margin:0;color:#5d6875;font-size:13px}
 .input-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .input-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#34465a;min-width:0}
 .input-grid label span{font-weight:400;color:#687789}.input-grid input,.input-grid textarea,.input-grid select{width:100%;border:1px solid #cbd5e1;border-radius:5px;padding:9px 10px;font-size:14px;color:#1f2937;background:#fff;outline:none}
-.input-grid input:focus,.input-grid textarea:focus,.input-grid select:focus{border-color:#0759a8;box-shadow:0 0 0 2px #0759a822}.input-grid textarea{resize:vertical;line-height:1.45}.input-grid .wide{grid-column:span 2}.input-foot{margin-top:12px;color:#697586;font-size:12px}.input-foot code{background:#f0f3f7;padding:2px 5px;border-radius:3px}
+.input-grid input:focus,.input-grid textarea:focus,.input-grid select:focus{border-color:var(--blue);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 13%,transparent)}.input-grid textarea{resize:vertical;line-height:1.45}.input-grid .wide{grid-column:span 2}.input-foot{margin-top:12px;color:#697586;font-size:12px}.input-foot code{background:#f0f3f7;padding:2px 5px;border-radius:3px}
 .subjectbar .subject{display:inline-block;min-width:80px}.subjectbar .date-value{white-space:nowrap;min-width:max-content}.date-inputs{display:flex;gap:6px}.date-inputs input{text-align:center}.date-inputs input:nth-child(1),.date-inputs input:nth-child(2){max-width:90px}.date-inputs input:nth-child(3){max-width:120px}.subjectbar .date{display:flex;justify-content:flex-end;gap:4px;flex-wrap:wrap}.subjectbar .editable{outline:none}.subjectbar .editable:focus{background:#fff9e8;color:inherit}
 .raw-lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.raw-lesson{border:1px solid #cbd5e1;border-top:5px solid var(--blue);border-radius:6px;padding:14px;min-width:0}.raw-lesson h3{margin:0 0 12px;color:var(--blue);font-size:15px}.raw-lesson .input-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.raw-lesson .input-grid .wide{grid-column:span 2}.template-status{font-size:12px;color:#687789;margin-top:8px}
 @media(max-width:900px){.input-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.input-grid .wide{grid-column:span 2}.input-panel-head{align-items:flex-start}}
@@ -202,7 +202,7 @@ const lessonFields=`<div class="input-grid">
 <label>Tên Unit<input class="raw-unit-title" placeholder="Ví dụ: Family life"></label>
 <label class="wide">Tên lesson<input class="raw-lesson-title" placeholder="Ví dụ: Lesson 3: Reading"></label>
 <label class="wide">Mục tiêu bài học <span>(mỗi mục tiêu một dòng)</span><textarea class="raw-objectives" rows="3" placeholder="Mỗi mục tiêu một dòng"></textarea></label>
-<label class="wide">Nội dung bài học <span>(mỗi dòng là một ý, sẽ có chấm đầu dòng riêng)</span><textarea class="raw-content" rows="4" placeholder="Mỗi nội dung một dòng"></textarea></label>
+<label class="wide">Nội dung bài học <span>(mỗi dòng là một ý, sẽ có chấm đầu dòng riêng)</span><textarea class="raw-content" rows="4" placeholder="Mỗi nội dung một dòng">Trang </textarea></label>
 <label class="wide">Từ mới <span>(mỗi dòng: từ /phiên âm/ nghĩa tiếng Việt)</span><textarea class="raw-vocab" rows="4" placeholder="family /ˈfæm.əl.i/ gia đình"></textarea></label>
 <div class="wide homework-input-group"><div class="homework-inputs"></div><button type="button" class="add-homework-btn" onclick="addHomeworkInput(this)">+ Thêm bài tập</button></div>
 </div>`;
@@ -336,8 +336,30 @@ function changeSchoolHeader(schoolNumber){
   5:'Trường Chu Văn An'
  };
  header.alt=schoolNames[number]||'Logo trường';
+
+ // Hoàng Mai dùng tông xanh lá; các trường còn lại dùng màu xanh mặc định.
+ const root=document.documentElement;
+ if(number===4){
+  root.style.setProperty('--blue','#0B6B35');
+  root.style.setProperty('--pale','#EAF5EE');
+ }else{
+  root.style.setProperty('--blue','#0759a8');
+  root.style.setProperty('--pale','#e7f0fa');
+ }
 }
 syncRawLessonCount(units.children.length);
+
+function setRawDateToToday(){
+ const now=new Date();
+ const weekdays=['Chủ nhật','Hai','Ba','Tư','Năm','Sáu','Bảy'];
+ document.getElementById('rawDay').value=weekdays[now.getDay()];
+ document.getElementById('rawDateDay').value=String(now.getDate());
+ document.getElementById('rawDateMonth').value=String(now.getMonth()+1);
+ document.getElementById('rawDateYear').value=String(now.getFullYear());
+}
+
+// Mặc định ngày hiện tại; nếu có bản nháp cache thì restoreRawDraft() sẽ ghi đè.
+setRawDateToToday();
 
 // =========================================================
 // TỰ ĐỘNG LƯU DỮ LIỆU THÔ (KHÔNG LƯU NOTE ĐÃ TẠO)
@@ -413,6 +435,7 @@ function restoreRawDraft(){
       set('.raw-lesson-title', data.lessonTitle);
       set('.raw-objectives', data.objectives);
       set('.raw-content', data.content);
+      if(!data.content) card.querySelector('.raw-content').value='Trang ';
       set('.raw-vocab', data.vocab);
 
       const homeworkWrap = card.querySelector('.homework-inputs');
