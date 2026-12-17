@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'ntl-btvn-shared-v4';
+const CACHE_NAME = 'ntl-btvn-shared-v5';
 
 const APP_SHELL = [
   './',
